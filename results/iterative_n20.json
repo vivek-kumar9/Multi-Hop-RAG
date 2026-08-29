@@ -1,0 +1,2741 @@
+{
+  "config": {
+    "method": "iterative",
+    "n": 20,
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v2",
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_hops": 3,
+    "retrieval_k": 2,
+    "batch_size": 3
+  },
+  "summary": {
+    "n": 20,
+    "overall": {
+      "em": 0.6,
+      "f1": 0.8095238095238095,
+      "precision": 0.8533333333333333,
+      "recall": 0.8033333333333333,
+      "sp_em": 0.4,
+      "sp_f1": 0.7925,
+      "sp_precision": 0.9583333333333334,
+      "sp_recall": 0.7216666666666667,
+      "joint_em": 0.25,
+      "joint_f1": 0.6548593073593073,
+      "joint_precision": 0.8283333333333334,
+      "joint_recall": 0.5729166666666667
+    },
+    "by_type": {
+      "bridge": {
+        "em": 0.5714285714285714,
+        "f1": 0.8095238095238095,
+        "precision": 0.8619047619047618,
+        "recall": 0.8083333333333333,
+        "sp_em": 0.2857142857142857,
+        "sp_f1": 0.7416666666666666,
+        "sp_precision": 0.9642857142857143,
+        "sp_recall": 0.6380952380952382,
+        "joint_em": 0.07142857142857142,
+        "joint_f1": 0.6108379715522573,
+        "joint_precision": 0.8261904761904761,
+        "joint_recall": 0.5059523809523809,
+        "n": 14
+      },
+      "comparison": {
+        "em": 0.6666666666666666,
+        "f1": 0.8095238095238094,
+        "precision": 0.8333333333333334,
+        "recall": 0.7916666666666666,
+        "sp_em": 0.6666666666666666,
+        "sp_f1": 0.9111111111111111,
+        "sp_precision": 0.9444444444444445,
+        "sp_recall": 0.9166666666666666,
+        "joint_em": 0.6666666666666666,
+        "joint_f1": 0.7575757575757575,
+        "joint_precision": 0.8333333333333334,
+        "joint_recall": 0.7291666666666666,
+        "n": 6
+      }
+    },
+    "comparison_excluding_short_context": {
+      "em": 0.6666666666666666,
+      "f1": 0.8095238095238094,
+      "precision": 0.8333333333333334,
+      "recall": 0.7916666666666666,
+      "sp_em": 0.6666666666666666,
+      "sp_f1": 0.9111111111111111,
+      "sp_precision": 0.9444444444444445,
+      "sp_recall": 0.9166666666666666,
+      "joint_em": 0.6666666666666666,
+      "joint_f1": 0.7575757575757575,
+      "joint_precision": 0.8333333333333334,
+      "joint_recall": 0.7291666666666666,
+      "n": 6
+    },
+    "retrieval": {
+      "both_gold_rate": 0.95,
+      "any_gold_rate": 1.0,
+      "mean_gold_paragraphs_found": 1.95,
+      "by_type": {
+        "bridge": {
+          "both_gold_rate": 0.9285714285714286,
+          "any_gold_rate": 1.0,
+          "n": 14
+        },
+        "comparison": {
+          "both_gold_rate": 1.0,
+          "any_gold_rate": 1.0,
+          "n": 6
+        }
+      }
+    },
+    "context_budget": {
+      "mean_unique_paragraphs": 3.6,
+      "max_unique_paragraphs": 6,
+      "min_unique_paragraphs": 2,
+      "hop_distribution": {
+        "1": 6,
+        "2": 12,
+        "3": 2
+      },
+      "mean_hops": 1.8,
+      "mean_subquestions": 0.8
+    },
+    "diagnostics": {
+      "parse_failure_rate": 0.0,
+      "n_parse_failures": 0,
+      "mean_invalid_citations": 0.0,
+      "n_with_invalid_citations": 0,
+      "stop_reasons": {
+        "model_can_answer": 17,
+        "hop_limit": 2,
+        "repeated_subquestion": 1
+      }
+    },
+    "elapsed_seconds": 56.0
+  },
+  "records": [
+    {
+      "id": "5a8b57f25542995d1e6f1371",
+      "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "yes",
+      "gold_supporting_facts": [
+        [
+          "Scott Derrickson",
+          0
+        ],
+        [
+          "Ed Wood",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Scott Derrickson",
+        "Ed Wood"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "yes",
+      "pred_supporting_facts": [
+        [
+          "Ed Wood",
+          0
+        ],
+        [
+          "Scott Derrickson",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Ed Wood (film)",
+        "Ed Wood",
+        "Adam Collis",
+        "Scott Derrickson"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Ed Wood",
+          "Scott Derrickson"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 1.0,
+        "joint_f1": 1.0,
+        "joint_precision": 1.0,
+        "joint_recall": 1.0
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What is the nationality of Scott Derrickson?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Were Scott Derrickson and Ed Wood of the same nationality?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Ed Wood (film)",
+              "score": 0.4941
+            },
+            {
+              "title": "Ed Wood",
+              "score": 0.4863
+            }
+          ],
+          "new_titles": [
+            "Ed Wood (film)",
+            "Ed Wood"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Ed Wood (film)",
+            "Ed Wood"
+          ],
+          "decision": "next_question",
+          "next_question": "What is the nationality of Scott Derrickson?"
+        },
+        {
+          "hop": 2,
+          "query": "What is the nationality of Scott Derrickson?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Adam Collis",
+              "score": 0.3347
+            },
+            {
+              "title": "Scott Derrickson",
+              "score": 0.3003
+            }
+          ],
+          "new_titles": [
+            "Adam Collis",
+            "Scott Derrickson"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Ed Wood (film)",
+            "Ed Wood",
+            "Adam Collis",
+            "Scott Derrickson"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a8c7595554299585d9e36b6",
+      "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Chief of Protocol",
+      "gold_supporting_facts": [
+        [
+          "Kiss and Tell (1945 film)",
+          0
+        ],
+        [
+          "Shirley Temple",
+          0
+        ],
+        [
+          "Shirley Temple",
+          1
+        ]
+      ],
+      "gold_titles": [
+        "Kiss and Tell (1945 film)",
+        "Shirley Temple"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "United States ambassador",
+      "pred_supporting_facts": [
+        [
+          "Shirley Temple",
+          1
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Kiss and Tell (1945 film)",
+        "A Kiss for Corliss",
+        "Shirley Temple",
+        "Secretary of State for Constitutional Affairs"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Kiss and Tell (1945 film)",
+          "Shirley Temple"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.5,
+        "sp_precision": 1.0,
+        "sp_recall": 0.3333333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.0,
+        "joint_precision": 0.0,
+        "joint_recall": 0.0
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What government position was held by Shirley Temple?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Kiss and Tell (1945 film)",
+              "score": 0.7005
+            },
+            {
+              "title": "A Kiss for Corliss",
+              "score": 0.5778
+            }
+          ],
+          "new_titles": [
+            "Kiss and Tell (1945 film)",
+            "A Kiss for Corliss"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Kiss and Tell (1945 film)",
+            "A Kiss for Corliss"
+          ],
+          "decision": "next_question",
+          "next_question": "What government position was held by Shirley Temple?"
+        },
+        {
+          "hop": 2,
+          "query": "What government position was held by Shirley Temple?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Shirley Temple",
+              "score": 0.5719
+            },
+            {
+              "title": "Secretary of State for Constitutional Affairs",
+              "score": 0.3072
+            }
+          ],
+          "new_titles": [
+            "Shirley Temple",
+            "Secretary of State for Constitutional Affairs"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Kiss and Tell (1945 film)",
+            "A Kiss for Corliss",
+            "Shirley Temple",
+            "Secretary of State for Constitutional Affairs"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a85ea095542994775f606a8",
+      "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Animorphs",
+      "gold_supporting_facts": [
+        [
+          "The Hork-Bajir Chronicles",
+          0
+        ],
+        [
+          "The Hork-Bajir Chronicles",
+          1
+        ],
+        [
+          "The Hork-Bajir Chronicles",
+          2
+        ],
+        [
+          "Animorphs",
+          0
+        ],
+        [
+          "Animorphs",
+          1
+        ]
+      ],
+      "gold_titles": [
+        "The Hork-Bajir Chronicles",
+        "Animorphs"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Animorphs",
+      "pred_supporting_facts": [
+        [
+          "Animorphs",
+          0
+        ],
+        [
+          "Animorphs",
+          1
+        ],
+        [
+          "The Hork-Bajir Chronicles",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Victoria Hanley",
+        "Animorphs",
+        "The Divide trilogy",
+        "The Hork-Bajir Chronicles"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Animorphs",
+          "The Hork-Bajir Chronicles"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.7499999999999999,
+        "sp_precision": 1.0,
+        "sp_recall": 0.6,
+        "joint_em": 0.0,
+        "joint_f1": 0.7499999999999999,
+        "joint_precision": 1.0,
+        "joint_recall": 0.6
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What science fantasy young adult series has a set of companion books narrating the stories of enslaved worlds and alien species?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Victoria Hanley",
+              "score": 0.4689
+            },
+            {
+              "title": "Animorphs",
+              "score": 0.4435
+            }
+          ],
+          "new_titles": [
+            "Victoria Hanley",
+            "Animorphs"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Victoria Hanley",
+            "Animorphs"
+          ],
+          "decision": "next_question",
+          "next_question": "What science fantasy young adult series has a set of companion books narrating the stories of enslaved worlds and alien species?"
+        },
+        {
+          "hop": 2,
+          "query": "What science fantasy young adult series has a set of companion books narrating the stories of enslaved worlds and alien species?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "The Divide trilogy",
+              "score": 0.4589
+            },
+            {
+              "title": "The Hork-Bajir Chronicles",
+              "score": 0.4278
+            }
+          ],
+          "new_titles": [
+            "The Divide trilogy",
+            "The Hork-Bajir Chronicles"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Victoria Hanley",
+            "Animorphs",
+            "The Divide trilogy",
+            "The Hork-Bajir Chronicles"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5adbf0a255429947ff17385a",
+      "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "no",
+      "gold_supporting_facts": [
+        [
+          "Laleli Mosque",
+          0
+        ],
+        [
+          "Esma Sultan Mansion",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Laleli Mosque",
+        "Esma Sultan Mansion"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "no",
+      "pred_supporting_facts": [
+        [
+          "Esma Sultan Mansion",
+          0
+        ],
+        [
+          "Laleli Mosque",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Esma Sultan Mansion",
+        "Laleli Mosque"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Esma Sultan Mansion",
+          "Laleli Mosque"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 1.0,
+        "joint_f1": 1.0,
+        "joint_precision": 1.0,
+        "joint_recall": 1.0
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Esma Sultan Mansion",
+              "score": 0.674
+            },
+            {
+              "title": "Laleli Mosque",
+              "score": 0.6424
+            }
+          ],
+          "new_titles": [
+            "Esma Sultan Mansion",
+            "Laleli Mosque"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Esma Sultan Mansion",
+            "Laleli Mosque"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5a8e3ea95542995a26add48d",
+      "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Greenwich Village, New York City",
+      "gold_supporting_facts": [
+        [
+          "Big Stone Gap (film)",
+          0
+        ],
+        [
+          "Adriana Trigiani",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Big Stone Gap (film)",
+        "Adriana Trigiani"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Greenwich Village",
+      "pred_supporting_facts": [
+        [
+          "Big Stone Gap (film)",
+          0
+        ],
+        [
+          "Adriana Trigiani",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Big Stone Gap (film)",
+        "I Love NY (2015 film)",
+        "Adriana Trigiani",
+        "Nola (film)"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Adriana Trigiani",
+          "Big Stone Gap (film)"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "precision": 1.0,
+        "recall": 0.4,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 0.0,
+        "joint_f1": 0.5714285714285715,
+        "joint_precision": 1.0,
+        "joint_recall": 0.4
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "Where is Adriana Trigiani based?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Big Stone Gap (film)",
+              "score": 0.7497
+            },
+            {
+              "title": "I Love NY (2015 film)",
+              "score": 0.3552
+            }
+          ],
+          "new_titles": [
+            "Big Stone Gap (film)",
+            "I Love NY (2015 film)"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Big Stone Gap (film)",
+            "I Love NY (2015 film)"
+          ],
+          "decision": "next_question",
+          "next_question": "Where is Adriana Trigiani based?"
+        },
+        {
+          "hop": 2,
+          "query": "Where is Adriana Trigiani based?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Adriana Trigiani",
+              "score": 0.7781
+            },
+            {
+              "title": "Nola (film)",
+              "score": 0.2579
+            }
+          ],
+          "new_titles": [
+            "Adriana Trigiani",
+            "Nola (film)"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Big Stone Gap (film)",
+            "I Love NY (2015 film)",
+            "Adriana Trigiani",
+            "Nola (film)"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5abd94525542992ac4f382d2",
+      "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "YG Entertainment",
+      "gold_supporting_facts": [
+        [
+          "2014 S/S",
+          0
+        ],
+        [
+          "Winner (band)",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "2014 S/S",
+        "Winner (band)"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "YG Entertainment",
+      "pred_supporting_facts": [
+        [
+          "2014 S/S",
+          0
+        ],
+        [
+          "Winner (band)",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "2014 S/S",
+        "BTS discography",
+        "Winner (band)",
+        "List of awards and nominations received by Shinee"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "2014 S/S",
+          "Winner (band)"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 1.0,
+        "joint_f1": 1.0,
+        "joint_precision": 1.0,
+        "joint_recall": 1.0
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "Who formed the South Korean group WINNER?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "2014 S/S",
+              "score": 0.8865
+            },
+            {
+              "title": "BTS discography",
+              "score": 0.5994
+            }
+          ],
+          "new_titles": [
+            "2014 S/S",
+            "BTS discography"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "2014 S/S",
+            "BTS discography"
+          ],
+          "decision": "next_question",
+          "next_question": "Who formed the South Korean group WINNER?"
+        },
+        {
+          "hop": 2,
+          "query": "Who formed the South Korean group WINNER?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Winner (band)",
+              "score": 0.7166
+            },
+            {
+              "title": "List of awards and nominations received by Shinee",
+              "score": 0.5078
+            }
+          ],
+          "new_titles": [
+            "Winner (band)",
+            "List of awards and nominations received by Shinee"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "2014 S/S",
+            "BTS discography",
+            "Winner (band)",
+            "List of awards and nominations received by Shinee"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a85b2d95542997b5ce40028",
+      "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Eenasul Fateh",
+      "gold_supporting_facts": [
+        [
+          "Eenasul Fateh",
+          0
+        ],
+        [
+          "Management consulting",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Eenasul Fateh",
+        "Management consulting"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Eenasul Fateh",
+      "pred_supporting_facts": [
+        [
+          "Eenasul Fateh",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Eenasul Fateh",
+        "Management consulting"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Eenasul Fateh",
+          "Management consulting"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.6666666666666666,
+        "sp_precision": 1.0,
+        "sp_recall": 0.5,
+        "joint_em": 0.0,
+        "joint_f1": 0.6666666666666666,
+        "joint_precision": 1.0,
+        "joint_recall": 0.5
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Eenasul Fateh",
+              "score": 0.524
+            },
+            {
+              "title": "Management consulting",
+              "score": 0.3975
+            }
+          ],
+          "new_titles": [
+            "Eenasul Fateh",
+            "Management consulting"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Eenasul Fateh",
+            "Management consulting"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5a87ab905542996e4f3088c1",
+      "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "3,677 seated",
+      "gold_supporting_facts": [
+        [
+          "Lewiston Maineiacs",
+          1
+        ],
+        [
+          "Androscoggin Bank Colis\u00e9e",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Lewiston Maineiacs",
+        "Androscoggin Bank Colis\u00e9e"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "3,677",
+      "pred_supporting_facts": [
+        [
+          "Lewiston Maineiacs",
+          1
+        ],
+        [
+          "Androscoggin Bank Colis\u00e9e",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Lewiston Maineiacs",
+        "Dwyer Arena",
+        "Androscoggin Bank Colis\u00e9e",
+        "Robins Center"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Androscoggin Bank Colis\u00e9e",
+          "Lewiston Maineiacs"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "precision": 1.0,
+        "recall": 0.5,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 0.0,
+        "joint_f1": 0.6666666666666666,
+        "joint_precision": 1.0,
+        "joint_recall": 0.5
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What is the seating capacity of the Androscoggin Bank Colis\u00e9e?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Lewiston Maineiacs",
+              "score": 0.5847
+            },
+            {
+              "title": "Dwyer Arena",
+              "score": 0.5009
+            }
+          ],
+          "new_titles": [
+            "Lewiston Maineiacs",
+            "Dwyer Arena"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Lewiston Maineiacs",
+            "Dwyer Arena"
+          ],
+          "decision": "next_question",
+          "next_question": "What is the seating capacity of the Androscoggin Bank Colis\u00e9e?"
+        },
+        {
+          "hop": 2,
+          "query": "What is the seating capacity of the Androscoggin Bank Colis\u00e9e?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Androscoggin Bank Colis\u00e9e",
+              "score": 0.5469
+            },
+            {
+              "title": "Robins Center",
+              "score": 0.2239
+            }
+          ],
+          "new_titles": [
+            "Androscoggin Bank Colis\u00e9e",
+            "Robins Center"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Lewiston Maineiacs",
+            "Dwyer Arena",
+            "Androscoggin Bank Colis\u00e9e",
+            "Robins Center"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a7bbb64554299042af8f7cc",
+      "question": "Who is older, Annie Morton or Terry Richardson?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Terry Richardson",
+      "gold_supporting_facts": [
+        [
+          "Annie Morton",
+          0
+        ],
+        [
+          "Annie Morton",
+          2
+        ],
+        [
+          "Terry Richardson",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Annie Morton",
+        "Terry Richardson"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Terry Richardson",
+      "pred_supporting_facts": [
+        [
+          "Annie Morton",
+          0
+        ],
+        [
+          "Terry Richardson",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Kenton Richardson",
+        "Annie Morton",
+        "Lady Gaga x Terry Richardson",
+        "Terry Richardson"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Annie Morton",
+          "Terry Richardson"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.8,
+        "sp_precision": 1.0,
+        "sp_recall": 0.6666666666666666,
+        "joint_em": 0.0,
+        "joint_f1": 0.8,
+        "joint_precision": 1.0,
+        "joint_recall": 0.6666666666666666
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "When was Terry Richardson born?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Who is older, Annie Morton or Terry Richardson?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Kenton Richardson",
+              "score": 0.451
+            },
+            {
+              "title": "Annie Morton",
+              "score": 0.386
+            }
+          ],
+          "new_titles": [
+            "Kenton Richardson",
+            "Annie Morton"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Kenton Richardson",
+            "Annie Morton"
+          ],
+          "decision": "next_question",
+          "next_question": "When was Terry Richardson born?"
+        },
+        {
+          "hop": 2,
+          "query": "When was Terry Richardson born?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Lady Gaga x Terry Richardson",
+              "score": 0.3119
+            },
+            {
+              "title": "Terry Richardson",
+              "score": 0.2469
+            }
+          ],
+          "new_titles": [
+            "Lady Gaga x Terry Richardson",
+            "Terry Richardson"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Kenton Richardson",
+            "Annie Morton",
+            "Lady Gaga x Terry Richardson",
+            "Terry Richardson"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a8db19d5542994ba4e3dd00",
+      "question": "Are Local H and For Against both from the United States?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "yes",
+      "gold_supporting_facts": [
+        [
+          "Local H",
+          0
+        ],
+        [
+          "For Against",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Local H",
+        "For Against"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "yes",
+      "pred_supporting_facts": [
+        [
+          "Local H",
+          0
+        ],
+        [
+          "For Against",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Local H",
+        "Mendocino County GMO Ban",
+        "For Against",
+        "Ophur"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "For Against",
+          "Local H"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 1.0,
+        "joint_f1": 1.0,
+        "joint_precision": 1.0,
+        "joint_recall": 1.0
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "Where is For Against from?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Are Local H and For Against both from the United States?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Local H",
+              "score": 0.4443
+            },
+            {
+              "title": "Mendocino County GMO Ban",
+              "score": 0.3579
+            }
+          ],
+          "new_titles": [
+            "Local H",
+            "Mendocino County GMO Ban"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Local H",
+            "Mendocino County GMO Ban"
+          ],
+          "decision": "next_question",
+          "next_question": "Where is For Against from?"
+        },
+        {
+          "hop": 2,
+          "query": "Where is For Against from?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "For Against",
+              "score": 0.7067
+            },
+            {
+              "title": "Ophur",
+              "score": 0.1551
+            }
+          ],
+          "new_titles": [
+            "For Against",
+            "Ophur"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Local H",
+            "Mendocino County GMO Ban",
+            "For Against",
+            "Ophur"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a7166395542994082a3e814",
+      "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "Kansas Song",
+      "gold_supporting_facts": [
+        [
+          "Kansas Song",
+          0
+        ],
+        [
+          "University of Kansas",
+          1
+        ],
+        [
+          "University of Kansas",
+          2
+        ]
+      ],
+      "gold_titles": [
+        "Kansas Song",
+        "University of Kansas"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Kansas Song (We\u2019re From Kansas)",
+      "pred_supporting_facts": [
+        [
+          "Kansas Song",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Kansas Song",
+        "University of Kansas"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Kansas Song",
+          "University of Kansas"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.5714285714285715,
+        "precision": 0.4,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.5,
+        "sp_precision": 1.0,
+        "sp_recall": 0.3333333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.3636363636363636,
+        "joint_precision": 0.4,
+        "joint_recall": 0.3333333333333333
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Kansas Song",
+              "score": 0.7636
+            },
+            {
+              "title": "University of Kansas",
+              "score": 0.6166
+            }
+          ],
+          "new_titles": [
+            "Kansas Song",
+            "University of Kansas"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Kansas Song",
+            "University of Kansas"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5a877e5d5542993e715abf7d",
+      "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "David Weissman",
+      "gold_supporting_facts": [
+        [
+          "David Weissman",
+          0
+        ],
+        [
+          "David Weissman",
+          1
+        ],
+        [
+          "The Family Man",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "David Weissman",
+        "The Family Man"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "David Weissman",
+      "pred_supporting_facts": [
+        [
+          "David Weissman",
+          1
+        ],
+        [
+          "The Family Man",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "David Weissman",
+        "The Family Man"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "David Weissman",
+          "The Family Man"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.8,
+        "sp_precision": 1.0,
+        "sp_recall": 0.6666666666666666,
+        "joint_em": 0.0,
+        "joint_f1": 0.8,
+        "joint_precision": 1.0,
+        "joint_recall": 0.6666666666666666
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and T\u00e9a Leoni?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "David Weissman",
+              "score": 0.6045
+            },
+            {
+              "title": "The Family Man",
+              "score": 0.5105
+            }
+          ],
+          "new_titles": [
+            "David Weissman",
+            "The Family Man"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "David Weissman",
+            "The Family Man"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5ab3b0bf5542992ade7c6e39",
+      "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "1999",
+      "gold_supporting_facts": [
+        [
+          "Oh My God (Guns N' Roses song)",
+          0
+        ],
+        [
+          "Oh My God (Guns N' Roses song)",
+          1
+        ],
+        [
+          "End of Days (film)",
+          1
+        ]
+      ],
+      "gold_titles": [
+        "Oh My God (Guns N' Roses song)",
+        "End of Days (film)"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "1999",
+      "pred_supporting_facts": [
+        [
+          "Oh My God (Guns N' Roses song)",
+          0
+        ],
+        [
+          "End of Days (film)",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Arnold Schwarzenegger filmography",
+        "Guns N' Roses discography",
+        "Last Action Hero",
+        "True Lies",
+        "Oh My God (Guns N' Roses song)",
+        "End of Days (film)"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "End of Days (film)",
+          "Oh My God (Guns N' Roses song)"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 6,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.4,
+        "sp_precision": 0.5,
+        "sp_recall": 0.3333333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.4,
+        "joint_precision": 0.5,
+        "joint_recall": 0.3333333333333333
+      },
+      "n_hops": 3,
+      "stop_reason": "hop_limit",
+      "sub_questions": [
+        "Which Arnold Schwarzenegger film starring him as a former New York Police detective features a music video by Guns N' Roses?",
+        "What is the name of the Arnold Schwarzenegger film where he plays a former New York Police detective and Guns N' Roses performed a song for it?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Arnold Schwarzenegger filmography",
+              "score": 0.528
+            },
+            {
+              "title": "Guns N' Roses discography",
+              "score": 0.5259
+            }
+          ],
+          "new_titles": [
+            "Arnold Schwarzenegger filmography",
+            "Guns N' Roses discography"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Arnold Schwarzenegger filmography",
+            "Guns N' Roses discography"
+          ],
+          "decision": "next_question",
+          "next_question": "Which Arnold Schwarzenegger film starring him as a former New York Police detective features a music video by Guns N' Roses?"
+        },
+        {
+          "hop": 2,
+          "query": "Which Arnold Schwarzenegger film starring him as a former New York Police detective features a music video by Guns N' Roses?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Last Action Hero",
+              "score": 0.478
+            },
+            {
+              "title": "True Lies",
+              "score": 0.4313
+            }
+          ],
+          "new_titles": [
+            "Last Action Hero",
+            "True Lies"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Arnold Schwarzenegger filmography",
+            "Guns N' Roses discography",
+            "Last Action Hero",
+            "True Lies"
+          ],
+          "decision": "next_question",
+          "next_question": "What is the name of the Arnold Schwarzenegger film where he plays a former New York Police detective and Guns N' Roses performed a song for it?"
+        },
+        {
+          "hop": 3,
+          "query": "What is the name of the Arnold Schwarzenegger film where he plays a former New York Police detective and Guns N' Roses performed a song for it?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Oh My God (Guns N' Roses song)",
+              "score": 0.388
+            },
+            {
+              "title": "End of Days (film)",
+              "score": 0.3795
+            }
+          ],
+          "new_titles": [
+            "Oh My God (Guns N' Roses song)",
+            "End of Days (film)"
+          ],
+          "n_accumulated": 6,
+          "accumulated_titles": [
+            "Arnold Schwarzenegger filmography",
+            "Guns N' Roses discography",
+            "Last Action Hero",
+            "True Lies",
+            "Oh My God (Guns N' Roses song)",
+            "End of Days (film)"
+          ],
+          "decision": "forced_answer_hop_limit"
+        }
+      ],
+      "n_unique_paragraphs_used": 6,
+      "n_subquestions": 2
+    },
+    {
+      "id": "5ab56e32554299637185c594",
+      "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "no",
+      "gold_supporting_facts": [
+        [
+          "Random House Tower",
+          0
+        ],
+        [
+          "888 7th Avenue",
+          2
+        ]
+      ],
+      "gold_titles": [
+        "Random House Tower",
+        "888 7th Avenue"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "yes",
+      "pred_supporting_facts": [
+        [
+          "Random House Tower",
+          0
+        ],
+        [
+          "888 7th Avenue",
+          2
+        ],
+        [
+          "888 7th Avenue",
+          3
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Random House Tower",
+        "888 7th Avenue"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "888 7th Avenue",
+          "Random House Tower"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.8,
+        "sp_precision": 0.6666666666666666,
+        "sp_recall": 1.0,
+        "joint_em": 0.0,
+        "joint_f1": 0.0,
+        "joint_precision": 0.0,
+        "joint_recall": 0.0
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Random House Tower",
+              "score": 0.679
+            },
+            {
+              "title": "888 7th Avenue",
+              "score": 0.5557
+            }
+          ],
+          "new_titles": [
+            "Random House Tower",
+            "888 7th Avenue"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Random House Tower",
+            "888 7th Avenue"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5ab6d09255429954757d337d",
+      "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "from 1986 to 2013",
+      "gold_supporting_facts": [
+        [
+          "1995\u201396 Manchester United F.C. season",
+          2
+        ],
+        [
+          "1995\u201396 Manchester United F.C. season",
+          3
+        ],
+        [
+          "Alex Ferguson",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "1995\u201396 Manchester United F.C. season",
+        "Alex Ferguson"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "1986 to 2013",
+      "pred_supporting_facts": [
+        [
+          "Alex Ferguson",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Ernest Mangnall",
+        "Matt Busby",
+        "David Beckham Academy",
+        "David Beckham's Soccer USA",
+        "Alex Ferguson",
+        "Joshua Parlby"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 1,
+        "both_gold": false,
+        "any_gold": true,
+        "gold_found": [
+          "Alex Ferguson"
+        ],
+        "gold_missed": [
+          "1995\u201396 Manchester United F.C. season"
+        ]
+      },
+      "n_context_paragraphs": 6,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.8571428571428571,
+        "precision": 1.0,
+        "recall": 0.75,
+        "sp_em": 0.0,
+        "sp_f1": 0.5,
+        "sp_precision": 1.0,
+        "sp_recall": 0.3333333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.4,
+        "joint_precision": 1.0,
+        "joint_recall": 0.25
+      },
+      "n_hops": 3,
+      "stop_reason": "hop_limit",
+      "sub_questions": [
+        "Which football manager recruited David Beckham?",
+        "Which manager recruited David Beckham to Manchester United?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Ernest Mangnall",
+              "score": 0.6344
+            },
+            {
+              "title": "Matt Busby",
+              "score": 0.6124
+            }
+          ],
+          "new_titles": [
+            "Ernest Mangnall",
+            "Matt Busby"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Ernest Mangnall",
+            "Matt Busby"
+          ],
+          "decision": "next_question",
+          "next_question": "Which football manager recruited David Beckham?"
+        },
+        {
+          "hop": 2,
+          "query": "Which football manager recruited David Beckham?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "David Beckham Academy",
+              "score": 0.6326
+            },
+            {
+              "title": "David Beckham's Soccer USA",
+              "score": 0.542
+            }
+          ],
+          "new_titles": [
+            "David Beckham Academy",
+            "David Beckham's Soccer USA"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Ernest Mangnall",
+            "Matt Busby",
+            "David Beckham Academy",
+            "David Beckham's Soccer USA"
+          ],
+          "decision": "next_question",
+          "next_question": "Which manager recruited David Beckham to Manchester United?"
+        },
+        {
+          "hop": 3,
+          "query": "Which manager recruited David Beckham to Manchester United?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Alex Ferguson",
+              "score": 0.5669
+            },
+            {
+              "title": "Joshua Parlby",
+              "score": 0.5391
+            }
+          ],
+          "new_titles": [
+            "Alex Ferguson",
+            "Joshua Parlby"
+          ],
+          "n_accumulated": 6,
+          "accumulated_titles": [
+            "Ernest Mangnall",
+            "Matt Busby",
+            "David Beckham Academy",
+            "David Beckham's Soccer USA",
+            "Alex Ferguson",
+            "Joshua Parlby"
+          ],
+          "decision": "forced_answer_hop_limit"
+        }
+      ],
+      "n_unique_paragraphs_used": 6,
+      "n_subquestions": 2
+    },
+    {
+      "id": "5a75e05c55429976ec32bc5f",
+      "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "9,984",
+      "gold_supporting_facts": [
+        [
+          "Brown State Fishing Lake",
+          0
+        ],
+        [
+          "Brown County, Kansas",
+          1
+        ]
+      ],
+      "gold_titles": [
+        "Brown State Fishing Lake",
+        "Brown County, Kansas"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "9,984",
+      "pred_supporting_facts": [
+        [
+          "Brown County, Kansas",
+          1
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Brown State Fishing Lake",
+        "Fishing Lake",
+        "Brown County, Kansas",
+        "Neosho State Fishing Lake"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Brown County, Kansas",
+          "Brown State Fishing Lake"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.6666666666666666,
+        "sp_precision": 1.0,
+        "sp_recall": 0.5,
+        "joint_em": 0.0,
+        "joint_f1": 0.6666666666666666,
+        "joint_precision": 1.0,
+        "joint_recall": 0.5
+      },
+      "n_hops": 2,
+      "stop_reason": "repeated_subquestion",
+      "sub_questions": [
+        "What is the population of the United States?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Brown State Fishing Lake",
+              "score": 0.6611
+            },
+            {
+              "title": "Fishing Lake",
+              "score": 0.5441
+            }
+          ],
+          "new_titles": [
+            "Brown State Fishing Lake",
+            "Fishing Lake"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Brown State Fishing Lake",
+            "Fishing Lake"
+          ],
+          "decision": "next_question",
+          "next_question": "What is the population of the United States?"
+        },
+        {
+          "hop": 2,
+          "query": "What is the population of the United States?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Brown County, Kansas",
+              "score": 0.1756
+            },
+            {
+              "title": "Neosho State Fishing Lake",
+              "score": 0.1256
+            }
+          ],
+          "new_titles": [
+            "Brown County, Kansas",
+            "Neosho State Fishing Lake"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Brown State Fishing Lake",
+            "Fishing Lake",
+            "Brown County, Kansas",
+            "Neosho State Fishing Lake"
+          ],
+          "decision": "repeated_subquestion",
+          "rejected_subquestion": "What is the population of the United States?",
+          "repeat_of": "What is the population of the United States?"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5ab3e45655429976abd1bcd4",
+      "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "the North Atlantic Conference",
+      "gold_supporting_facts": [
+        [
+          "Vermont Catamounts men's soccer",
+          0
+        ],
+        [
+          "Vermont Catamounts men's soccer",
+          1
+        ],
+        [
+          "America East Conference",
+          1
+        ]
+      ],
+      "gold_titles": [
+        "Vermont Catamounts men's soccer",
+        "America East Conference"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "North Atlantic Conference",
+      "pred_supporting_facts": [
+        [
+          "Vermont Catamounts men's soccer",
+          1
+        ],
+        [
+          "America East Conference",
+          1
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Vermont Catamounts men's soccer",
+        "Vermont Catamounts men's ice hockey",
+        "America East Conference",
+        "2016\u201317 Vermont Catamounts men's basketball team"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "America East Conference",
+          "Vermont Catamounts men's soccer"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 0.0,
+        "sp_f1": 0.8,
+        "sp_precision": 1.0,
+        "sp_recall": 0.6666666666666666,
+        "joint_em": 0.0,
+        "joint_f1": 0.8,
+        "joint_precision": 1.0,
+        "joint_recall": 0.6666666666666666
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What was the America East Conference known as from 1988 to 1996?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Vermont Catamounts men's soccer",
+              "score": 0.8519
+            },
+            {
+              "title": "Vermont Catamounts men's ice hockey",
+              "score": 0.7773
+            }
+          ],
+          "new_titles": [
+            "Vermont Catamounts men's soccer",
+            "Vermont Catamounts men's ice hockey"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Vermont Catamounts men's soccer",
+            "Vermont Catamounts men's ice hockey"
+          ],
+          "decision": "next_question",
+          "next_question": "What was the America East Conference known as from 1988 to 1996?"
+        },
+        {
+          "hop": 2,
+          "query": "What was the America East Conference known as from 1988 to 1996?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "America East Conference",
+              "score": 0.7709
+            },
+            {
+              "title": "2016\u201317 Vermont Catamounts men's basketball team",
+              "score": 0.3033
+            }
+          ],
+          "new_titles": [
+            "America East Conference",
+            "2016\u201317 Vermont Catamounts men's basketball team"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Vermont Catamounts men's soccer",
+            "Vermont Catamounts men's ice hockey",
+            "America East Conference",
+            "2016\u201317 Vermont Catamounts men's basketball team"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5ab29c24554299449642c932",
+      "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "yes",
+      "gold_supporting_facts": [
+        [
+          "Giuseppe Verdi",
+          0
+        ],
+        [
+          "Ambroise Thomas",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Giuseppe Verdi",
+        "Ambroise Thomas"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "yes",
+      "pred_supporting_facts": [
+        [
+          "Giuseppe Verdi",
+          0
+        ],
+        [
+          "Ambroise Thomas",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Giuseppe Verdi",
+        "Ambroise Thomas"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Ambroise Thomas",
+          "Giuseppe Verdi"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 2,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 1.0,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 1.0,
+        "joint_f1": 1.0,
+        "joint_precision": 1.0,
+        "joint_recall": 1.0
+      },
+      "n_hops": 1,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Giuseppe Verdi",
+              "score": 0.6642
+            },
+            {
+              "title": "Ambroise Thomas",
+              "score": 0.5531
+            }
+          ],
+          "new_titles": [
+            "Giuseppe Verdi",
+            "Ambroise Thomas"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Giuseppe Verdi",
+            "Ambroise Thomas"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 2,
+      "n_subquestions": 0
+    },
+    {
+      "id": "5ae0d4c9554299603e418468",
+      "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+      "type": "bridge",
+      "level": "hard",
+      "gold_answer": "1969 until 1974",
+      "gold_supporting_facts": [
+        [
+          "Roger O. Egeberg",
+          2
+        ],
+        [
+          "Richard Nixon",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Roger O. Egeberg",
+        "Richard Nixon"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "1969 to 1974",
+      "pred_supporting_facts": [
+        [
+          "Roger O. Egeberg",
+          2
+        ],
+        [
+          "Richard Nixon",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Roger O. Egeberg",
+        "Robert Hormats",
+        "Richard Nixon",
+        "Douglas J. Bennet"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Richard Nixon",
+          "Roger O. Egeberg"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "sp_em": 1.0,
+        "sp_f1": 1.0,
+        "sp_precision": 1.0,
+        "sp_recall": 1.0,
+        "joint_em": 0.0,
+        "joint_f1": 0.6666666666666666,
+        "joint_precision": 0.6666666666666666,
+        "joint_recall": 0.6666666666666666
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "What years did Richard Nixon serve as president?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Roger O. Egeberg",
+              "score": 0.7288
+            },
+            {
+              "title": "Robert Hormats",
+              "score": 0.4863
+            }
+          ],
+          "new_titles": [
+            "Roger O. Egeberg",
+            "Robert Hormats"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Roger O. Egeberg",
+            "Robert Hormats"
+          ],
+          "decision": "next_question",
+          "next_question": "What years did Richard Nixon serve as president?"
+        },
+        {
+          "hop": 2,
+          "query": "What years did Richard Nixon serve as president?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Richard Nixon",
+              "score": 0.6931
+            },
+            {
+              "title": "Douglas J. Bennet",
+              "score": 0.3604
+            }
+          ],
+          "new_titles": [
+            "Richard Nixon",
+            "Douglas J. Bennet"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Roger O. Egeberg",
+            "Robert Hormats",
+            "Richard Nixon",
+            "Douglas J. Bennet"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    },
+    {
+      "id": "5a8133725542995ce29dcbdb",
+      "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+      "type": "comparison",
+      "level": "hard",
+      "gold_answer": "Robert Erskine Childers DSC",
+      "gold_supporting_facts": [
+        [
+          "Henry Roth",
+          0
+        ],
+        [
+          "Robert Erskine Childers",
+          0
+        ]
+      ],
+      "gold_titles": [
+        "Henry Roth",
+        "Robert Erskine Childers"
+      ],
+      "method": "iterative",
+      "prompt_version": "v2",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "pred_answer": "Robert Erskine Childers",
+      "pred_supporting_facts": [
+        [
+          "Robert Erskine Childers",
+          0
+        ]
+      ],
+      "parse_ok": true,
+      "parse_error": null,
+      "n_invalid_citations": 0,
+      "invalid_citations": [],
+      "retrieved_titles": [
+        "Robert Erskine Childers",
+        "Erskine Barton Childers",
+        "Henry Roth",
+        "Robert Caesar Childers"
+      ],
+      "retrieval_recall": {
+        "n_gold": 2,
+        "n_gold_found": 2,
+        "both_gold": true,
+        "any_gold": true,
+        "gold_found": [
+          "Henry Roth",
+          "Robert Erskine Childers"
+        ],
+        "gold_missed": []
+      },
+      "n_context_paragraphs": 4,
+      "n_candidate_paragraphs": 10,
+      "short_context": false,
+      "metrics": {
+        "em": 0.0,
+        "f1": 0.8571428571428571,
+        "precision": 1.0,
+        "recall": 0.75,
+        "sp_em": 0.0,
+        "sp_f1": 0.6666666666666666,
+        "sp_precision": 1.0,
+        "sp_recall": 0.5,
+        "joint_em": 0.0,
+        "joint_f1": 0.5454545454545454,
+        "joint_precision": 1.0,
+        "joint_recall": 0.375
+      },
+      "n_hops": 2,
+      "stop_reason": "model_can_answer",
+      "sub_questions": [
+        "Where was Henry Roth from?"
+      ],
+      "hops": [
+        {
+          "hop": 1,
+          "query": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+          "is_subquestion": false,
+          "retrieved": [
+            {
+              "title": "Robert Erskine Childers",
+              "score": 0.6321
+            },
+            {
+              "title": "Erskine Barton Childers",
+              "score": 0.6271
+            }
+          ],
+          "new_titles": [
+            "Robert Erskine Childers",
+            "Erskine Barton Childers"
+          ],
+          "n_accumulated": 2,
+          "accumulated_titles": [
+            "Robert Erskine Childers",
+            "Erskine Barton Childers"
+          ],
+          "decision": "next_question",
+          "next_question": "Where was Henry Roth from?"
+        },
+        {
+          "hop": 2,
+          "query": "Where was Henry Roth from?",
+          "is_subquestion": true,
+          "retrieved": [
+            {
+              "title": "Henry Roth",
+              "score": 0.7515
+            },
+            {
+              "title": "Robert Caesar Childers",
+              "score": 0.2846
+            }
+          ],
+          "new_titles": [
+            "Henry Roth",
+            "Robert Caesar Childers"
+          ],
+          "n_accumulated": 4,
+          "accumulated_titles": [
+            "Robert Erskine Childers",
+            "Erskine Barton Childers",
+            "Henry Roth",
+            "Robert Caesar Childers"
+          ],
+          "decision": "can_answer"
+        }
+      ],
+      "n_unique_paragraphs_used": 4,
+      "n_subquestions": 1
+    }
+  ]
+}
