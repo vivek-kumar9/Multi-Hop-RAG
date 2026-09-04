@@ -1,0 +1,2098 @@
+[
+  {
+    "id": "5a713ea95542994082a3e6e4",
+    "question": "Alvaro Mexia had a diplomatic mission with which tribe of indigenous people?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Apalachees",
+    "gold_supporting_facts": [
+      [
+        "Alvaro Mexia",
+        0
+      ],
+      [
+        "Alvaro Mexia",
+        1
+      ],
+      [
+        "Indigenous peoples of Florida",
+        2
+      ]
+    ],
+    "gold_titles": [
+      "Alvaro Mexia",
+      "Indigenous peoples of Florida"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Ais",
+    "pred_supporting_facts": [
+      [
+        "Alvaro Mexia",
+        2
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Alvaro Mexia",
+      "Indigenous peoples of Florida"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Alvaro Mexia",
+        "Indigenous peoples of Florida"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 2,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 1,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Alvaro Mexia had a diplomatic mission with which tribe of indigenous people?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Alvaro Mexia",
+            "score": 0.7605
+          },
+          {
+            "title": "Indigenous peoples of Florida",
+            "score": 0.3059
+          }
+        ],
+        "new_titles": [
+          "Alvaro Mexia",
+          "Indigenous peoples of Florida"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Alvaro Mexia",
+          "Indigenous peoples of Florida"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 2,
+    "n_subquestions": 0
+  },
+  {
+    "id": "5a879adb5542996e4f30887f",
+    "question": "What other political position did the person who introduced the DISCLOSE Act hold?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "United States Senator",
+    "gold_supporting_facts": [
+      [
+        "DISCLOSE Act",
+        0
+      ],
+      [
+        "Chris Van Hollen",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "DISCLOSE Act",
+      "Chris Van Hollen"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "U.S. Representative",
+    "pred_supporting_facts": [
+      [
+        "Chris Van Hollen",
+        1
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "DISCLOSE Act",
+      "Public Law 113-167",
+      "Chris Van Hollen",
+      "State Secretary (Norway)"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Chris Van Hollen",
+        "DISCLOSE Act"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 4,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 2,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [
+      "What other political positions did Chris Van Hollen hold?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What other political position did the person who introduced the DISCLOSE Act hold?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "DISCLOSE Act",
+            "score": 0.6253
+          },
+          {
+            "title": "Public Law 113-167",
+            "score": 0.4006
+          }
+        ],
+        "new_titles": [
+          "DISCLOSE Act",
+          "Public Law 113-167"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "DISCLOSE Act",
+          "Public Law 113-167"
+        ],
+        "decision": "next_question",
+        "next_question": "What other political positions did Chris Van Hollen hold?"
+      },
+      {
+        "hop": 2,
+        "query": "What other political positions did Chris Van Hollen hold?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Chris Van Hollen",
+            "score": 0.6635
+          },
+          {
+            "title": "State Secretary (Norway)",
+            "score": 0.2606
+          }
+        ],
+        "new_titles": [
+          "Chris Van Hollen",
+          "State Secretary (Norway)"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "DISCLOSE Act",
+          "Public Law 113-167",
+          "Chris Van Hollen",
+          "State Secretary (Norway)"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 4,
+    "n_subquestions": 1
+  },
+  {
+    "id": "5a8a43eb5542996c9b8d5e82",
+    "question": "Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Marion, South Australia",
+    "gold_supporting_facts": [
+      [
+        "Westminster School, Adelaide",
+        0
+      ],
+      [
+        "Westminster School, Adelaide",
+        1
+      ],
+      [
+        "Marion, South Australia",
+        0
+      ],
+      [
+        "Marion, South Australia",
+        1
+      ]
+    ],
+    "gold_titles": [
+      "Westminster School, Adelaide",
+      "Marion, South Australia"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Adelaide",
+    "pred_supporting_facts": [
+      [
+        "Westminster School, Adelaide",
+        0
+      ],
+      [
+        "Westminster School, Adelaide",
+        1
+      ],
+      [
+        "Marion, South Australia",
+        1
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Westminster School, Adelaide",
+      "PNG solution",
+      "Marion, South Australia",
+      "Grace Church School"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Marion, South Australia",
+        "Westminster School, Adelaide"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 4,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.8571428571428571,
+      "sp_precision": 1.0,
+      "sp_recall": 0.75,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 2,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [
+      "When was Adelaide founded?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Westminster School, Adelaide",
+            "score": 0.622
+          },
+          {
+            "title": "PNG solution",
+            "score": 0.3499
+          }
+        ],
+        "new_titles": [
+          "Westminster School, Adelaide",
+          "PNG solution"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Westminster School, Adelaide",
+          "PNG solution"
+        ],
+        "decision": "next_question",
+        "next_question": "When was Adelaide founded?"
+      },
+      {
+        "hop": 2,
+        "query": "When was Adelaide founded?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Marion, South Australia",
+            "score": 0.4958
+          },
+          {
+            "title": "Grace Church School",
+            "score": 0.1852
+          }
+        ],
+        "new_titles": [
+          "Marion, South Australia",
+          "Grace Church School"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "Westminster School, Adelaide",
+          "PNG solution",
+          "Marion, South Australia",
+          "Grace Church School"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 4,
+    "n_subquestions": 1
+  },
+  {
+    "id": "5a8b8b3155429949d91db5d7",
+    "question": "What type of activity does Owner earnings and Warren Buffett have in common?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "business",
+    "gold_supporting_facts": [
+      [
+        "Owner earnings",
+        1
+      ],
+      [
+        "Warren Buffett",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "Owner earnings",
+      "Warren Buffett"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "investing",
+    "pred_supporting_facts": [
+      [
+        "Warren Buffett",
+        0
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Owner earnings",
+      "Warren Buffett"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Owner earnings",
+        "Warren Buffett"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 2,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.6666666666666666,
+      "sp_precision": 1.0,
+      "sp_recall": 0.5,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 1,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What type of activity does Owner earnings and Warren Buffett have in common?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Owner earnings",
+            "score": 0.6917
+          },
+          {
+            "title": "Warren Buffett",
+            "score": 0.6741
+          }
+        ],
+        "new_titles": [
+          "Owner earnings",
+          "Warren Buffett"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Owner earnings",
+          "Warren Buffett"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 2,
+    "n_subquestions": 0
+  },
+  {
+    "id": "5a8c7595554299585d9e36b6",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Chief of Protocol",
+    "gold_supporting_facts": [
+      [
+        "Kiss and Tell (1945 film)",
+        0
+      ],
+      [
+        "Shirley Temple",
+        0
+      ],
+      [
+        "Shirley Temple",
+        1
+      ]
+    ],
+    "gold_titles": [
+      "Kiss and Tell (1945 film)",
+      "Shirley Temple"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "United States ambassador",
+    "pred_supporting_facts": [
+      [
+        "Shirley Temple",
+        1
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Kiss and Tell (1945 film)",
+      "A Kiss for Corliss",
+      "Shirley Temple",
+      "Secretary of State for Constitutional Affairs"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Kiss and Tell (1945 film)",
+        "Shirley Temple"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 4,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.5,
+      "sp_precision": 1.0,
+      "sp_recall": 0.3333333333333333,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 2,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [
+      "What government position was held by Shirley Temple?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Kiss and Tell (1945 film)",
+            "score": 0.7005
+          },
+          {
+            "title": "A Kiss for Corliss",
+            "score": 0.5778
+          }
+        ],
+        "new_titles": [
+          "Kiss and Tell (1945 film)",
+          "A Kiss for Corliss"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Kiss and Tell (1945 film)",
+          "A Kiss for Corliss"
+        ],
+        "decision": "next_question",
+        "next_question": "What government position was held by Shirley Temple?"
+      },
+      {
+        "hop": 2,
+        "query": "What government position was held by Shirley Temple?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Shirley Temple",
+            "score": 0.5719
+          },
+          {
+            "title": "Secretary of State for Constitutional Affairs",
+            "score": 0.3072
+          }
+        ],
+        "new_titles": [
+          "Shirley Temple",
+          "Secretary of State for Constitutional Affairs"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "Kiss and Tell (1945 film)",
+          "A Kiss for Corliss",
+          "Shirley Temple",
+          "Secretary of State for Constitutional Affairs"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 4,
+    "n_subquestions": 1
+  },
+  {
+    "id": "5ab56e32554299637185c594",
+    "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+    "type": "comparison",
+    "level": "hard",
+    "gold_answer": "no",
+    "gold_supporting_facts": [
+      [
+        "Random House Tower",
+        0
+      ],
+      [
+        "888 7th Avenue",
+        2
+      ]
+    ],
+    "gold_titles": [
+      "Random House Tower",
+      "888 7th Avenue"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "yes",
+    "pred_supporting_facts": [
+      [
+        "Random House Tower",
+        0
+      ],
+      [
+        "888 7th Avenue",
+        2
+      ],
+      [
+        "888 7th Avenue",
+        3
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Random House Tower",
+      "888 7th Avenue"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "888 7th Avenue",
+        "Random House Tower"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 2,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.8,
+      "sp_precision": 0.6666666666666666,
+      "sp_recall": 1.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 1,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Random House Tower",
+            "score": 0.679
+          },
+          {
+            "title": "888 7th Avenue",
+            "score": 0.5557
+          }
+        ],
+        "new_titles": [
+          "Random House Tower",
+          "888 7th Avenue"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Random House Tower",
+          "888 7th Avenue"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 2,
+    "n_subquestions": 0
+  },
+  {
+    "id": "5ab7f0015542992aa3b8c88b",
+    "question": "Who did the Star and Dagger bass player marry?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Sean Yseult.",
+    "gold_supporting_facts": [
+      [
+        "Supagroup",
+        2
+      ],
+      [
+        "Sean Yseult",
+        1
+      ]
+    ],
+    "gold_titles": [
+      "Supagroup",
+      "Sean Yseult"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Chris Lee",
+    "pred_supporting_facts": [
+      [
+        "Supagroup",
+        2
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Sean Yseult",
+      "Supagroup"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "Sean Yseult",
+        "Supagroup"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 2,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.6666666666666666,
+      "sp_precision": 1.0,
+      "sp_recall": 0.5,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 1,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Who did the Star and Dagger bass player marry?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Sean Yseult",
+            "score": 0.5783
+          },
+          {
+            "title": "Supagroup",
+            "score": 0.3879
+          }
+        ],
+        "new_titles": [
+          "Sean Yseult",
+          "Supagroup"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Sean Yseult",
+          "Supagroup"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 2,
+    "n_subquestions": 0
+  },
+  {
+    "id": "5ade69e455429975fa854ec5",
+    "question": "What director worked with Vikram Bhatt on a film starring actors Rajneesh Duggal and Adah Sharma?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Tinu Suresh Desai",
+    "gold_supporting_facts": [
+      [
+        "1920 (film series)",
+        0
+      ],
+      [
+        "1920 (film series)",
+        1
+      ],
+      [
+        "1920 (film series)",
+        3
+      ],
+      [
+        "1920 (film)",
+        0
+      ],
+      [
+        "1920 (film)",
+        2
+      ]
+    ],
+    "gold_titles": [
+      "1920 (film series)",
+      "1920 (film)"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Vikram Bhatt",
+    "pred_supporting_facts": [
+      [
+        "1920 (film)",
+        0
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Rajneesh Duggal",
+      "Ankahee (2006 film)",
+      "Udanchhoo",
+      "1920 (film series)",
+      "1920 (film)",
+      "Spark (2014 film)"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "1920 (film series)",
+        "1920 (film)"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.33333333333333337,
+      "sp_precision": 1.0,
+      "sp_recall": 0.2,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "What film stars Rajneesh Duggal and Adah Sharma and was directed by Vikram Bhatt?",
+      "Who directed the film 1921 starring Rajneesh Duggal and Adah Sharma?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What director worked with Vikram Bhatt on a film starring actors Rajneesh Duggal and Adah Sharma?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Rajneesh Duggal",
+            "score": 0.6014
+          },
+          {
+            "title": "Ankahee (2006 film)",
+            "score": 0.5491
+          }
+        ],
+        "new_titles": [
+          "Rajneesh Duggal",
+          "Ankahee (2006 film)"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Rajneesh Duggal",
+          "Ankahee (2006 film)"
+        ],
+        "decision": "next_question",
+        "next_question": "What film stars Rajneesh Duggal and Adah Sharma and was directed by Vikram Bhatt?"
+      },
+      {
+        "hop": 2,
+        "query": "What film stars Rajneesh Duggal and Adah Sharma and was directed by Vikram Bhatt?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Udanchhoo",
+            "score": 0.5815
+          },
+          {
+            "title": "1920 (film series)",
+            "score": 0.5313
+          }
+        ],
+        "new_titles": [
+          "Udanchhoo",
+          "1920 (film series)"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "Rajneesh Duggal",
+          "Ankahee (2006 film)",
+          "Udanchhoo",
+          "1920 (film series)"
+        ],
+        "decision": "next_question",
+        "next_question": "Who directed the film 1921 starring Rajneesh Duggal and Adah Sharma?"
+      },
+      {
+        "hop": 3,
+        "query": "Who directed the film 1921 starring Rajneesh Duggal and Adah Sharma?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "1920 (film)",
+            "score": 0.6393
+          },
+          {
+            "title": "Spark (2014 film)",
+            "score": 0.4204
+          }
+        ],
+        "new_titles": [
+          "1920 (film)",
+          "Spark (2014 film)"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "Rajneesh Duggal",
+          "Ankahee (2006 film)",
+          "Udanchhoo",
+          "1920 (film series)",
+          "1920 (film)",
+          "Spark (2014 film)"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5ae305df5542992decbdcdc3",
+    "question": "At what venue was the January 2, 2012 game featured the University of Louisville team?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Mercedes-Benz Superdome",
+    "gold_supporting_facts": [
+      [
+        "2012 Louisville Cardinals football team",
+        0
+      ],
+      [
+        "2013 Sugar Bowl",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "2012 Louisville Cardinals football team",
+      "2013 Sugar Bowl"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Papa John's Cardinal Stadium",
+    "pred_supporting_facts": [
+      [
+        "2012 Louisville Cardinals football team",
+        1
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "2012 Louisville Cardinals football team",
+      "Parkway Field",
+      "2013 Sugar Bowl",
+      "2008 Fiesta Bowl",
+      "1943 NAIA Division I Men's Basketball Tournament",
+      "1956 NAIA Division I Men's Basketball Tournament"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 2,
+      "both_gold": true,
+      "any_gold": true,
+      "gold_found": [
+        "2012 Louisville Cardinals football team",
+        "2013 Sugar Bowl"
+      ],
+      "gold_missed": []
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "Where was the January 2, 2012 Sugar Bowl played?",
+      "When did the University of Louisville play a game on January 2, 2012?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "At what venue was the January 2, 2012 game featured the University of Louisville team?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "2012 Louisville Cardinals football team",
+            "score": 0.5871
+          },
+          {
+            "title": "Parkway Field",
+            "score": 0.5051
+          }
+        ],
+        "new_titles": [
+          "2012 Louisville Cardinals football team",
+          "Parkway Field"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "2012 Louisville Cardinals football team",
+          "Parkway Field"
+        ],
+        "decision": "next_question",
+        "next_question": "Where was the January 2, 2012 Sugar Bowl played?"
+      },
+      {
+        "hop": 2,
+        "query": "Where was the January 2, 2012 Sugar Bowl played?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "2013 Sugar Bowl",
+            "score": 0.7171
+          },
+          {
+            "title": "2008 Fiesta Bowl",
+            "score": 0.4795
+          }
+        ],
+        "new_titles": [
+          "2013 Sugar Bowl",
+          "2008 Fiesta Bowl"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "2012 Louisville Cardinals football team",
+          "Parkway Field",
+          "2013 Sugar Bowl",
+          "2008 Fiesta Bowl"
+        ],
+        "decision": "next_question",
+        "next_question": "When did the University of Louisville play a game on January 2, 2012?"
+      },
+      {
+        "hop": 3,
+        "query": "When did the University of Louisville play a game on January 2, 2012?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "1943 NAIA Division I Men's Basketball Tournament",
+            "score": 0.4905
+          },
+          {
+            "title": "1956 NAIA Division I Men's Basketball Tournament",
+            "score": 0.4691
+          }
+        ],
+        "new_titles": [
+          "1943 NAIA Division I Men's Basketball Tournament",
+          "1956 NAIA Division I Men's Basketball Tournament"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "2012 Louisville Cardinals football team",
+          "Parkway Field",
+          "2013 Sugar Bowl",
+          "2008 Fiesta Bowl",
+          "1943 NAIA Division I Men's Basketball Tournament",
+          "1956 NAIA Division I Men's Basketball Tournament"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5a74c85055429916b0164218",
+    "question": "Born on 6 March 1937, this man was also a citizen of the United Kingdom.",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Alistair Grant",
+    "gold_supporting_facts": [
+      [
+        "Alistair Grant",
+        0
+      ],
+      [
+        "British people",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "Alistair Grant",
+      "British people"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Robin Bailie",
+    "pred_supporting_facts": [
+      [
+        "Robin Bailie",
+        0
+      ],
+      [
+        "British people",
+        0
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "British people",
+      "Australian referendum, 1937",
+      "Paul M\u00e9fano",
+      "Vatroslav Ro\u017ei\u0107",
+      "Chawalit Kamutchati",
+      "Robin Bailie"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "British people"
+      ],
+      "gold_missed": [
+        "Alistair Grant"
+      ]
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.5,
+      "sp_precision": 0.5,
+      "sp_recall": 0.5,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "Who was born on 6 March 1937?",
+      "What is the nationality of Paul M\u00e9fano?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Born on 6 March 1937, this man was also a citizen of the United Kingdom.",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "British people",
+            "score": 0.3831
+          },
+          {
+            "title": "Australian referendum, 1937",
+            "score": 0.3711
+          }
+        ],
+        "new_titles": [
+          "British people",
+          "Australian referendum, 1937"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "British people",
+          "Australian referendum, 1937"
+        ],
+        "decision": "next_question",
+        "next_question": "Who was born on 6 March 1937?"
+      },
+      {
+        "hop": 2,
+        "query": "Who was born on 6 March 1937?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Paul M\u00e9fano",
+            "score": 0.4015
+          },
+          {
+            "title": "Vatroslav Ro\u017ei\u0107",
+            "score": 0.2966
+          }
+        ],
+        "new_titles": [
+          "Paul M\u00e9fano",
+          "Vatroslav Ro\u017ei\u0107"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "British people",
+          "Australian referendum, 1937",
+          "Paul M\u00e9fano",
+          "Vatroslav Ro\u017ei\u0107"
+        ],
+        "decision": "next_question",
+        "next_question": "What is the nationality of Paul M\u00e9fano?"
+      },
+      {
+        "hop": 3,
+        "query": "What is the nationality of Paul M\u00e9fano?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Chawalit Kamutchati",
+            "score": 0.2525
+          },
+          {
+            "title": "Robin Bailie",
+            "score": 0.202
+          }
+        ],
+        "new_titles": [
+          "Chawalit Kamutchati",
+          "Robin Bailie"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "British people",
+          "Australian referendum, 1937",
+          "Paul M\u00e9fano",
+          "Vatroslav Ro\u017ei\u0107",
+          "Chawalit Kamutchati",
+          "Robin Bailie"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5a75f0ea5542994ccc91866c",
+    "question": "What major truck road is located in Backford Cross?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "The A41",
+    "gold_supporting_facts": [
+      [
+        "Backford Cross",
+        2
+      ],
+      [
+        "A41 road",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "Backford Cross",
+      "A41 road"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "A41/A5117",
+    "pred_supporting_facts": [
+      [
+        "Backford Cross",
+        2
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Backford Cross",
+      "U.S. Route 287"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "Backford Cross"
+      ],
+      "gold_missed": [
+        "A41 road"
+      ]
+    },
+    "n_context_paragraphs": 2,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.6666666666666666,
+      "sp_precision": 1.0,
+      "sp_recall": 0.5,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 1,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What major truck road is located in Backford Cross?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Backford Cross",
+            "score": 0.6178
+          },
+          {
+            "title": "U.S. Route 287",
+            "score": 0.4511
+          }
+        ],
+        "new_titles": [
+          "Backford Cross",
+          "U.S. Route 287"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Backford Cross",
+          "U.S. Route 287"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 2,
+    "n_subquestions": 0
+  },
+  {
+    "id": "5a7625c7554299109176e668",
+    "question": "What podcast was the cheif executive officer of Nerdist Industries a guest on?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Comedy Film Nerds",
+    "gold_supporting_facts": [
+      [
+        "Comedy Film Nerds",
+        0
+      ],
+      [
+        "Comedy Film Nerds",
+        4
+      ],
+      [
+        "Chris Hardwick",
+        1
+      ]
+    ],
+    "gold_titles": [
+      "Comedy Film Nerds",
+      "Chris Hardwick"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "The Drop-In",
+    "pred_supporting_facts": [
+      [
+        "The Drop-In (podcast)",
+        0
+      ],
+      [
+        "The Drop-In (podcast)",
+        2
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Nerdist Industries",
+      "The Nerdist Podcast",
+      "Nerdist News",
+      "Bobby Mehta",
+      "Comedy Film Nerds",
+      "The Drop-In (podcast)"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "Comedy Film Nerds"
+      ],
+      "gold_missed": [
+        "Chris Hardwick"
+      ]
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "Who is the chief executive officer of Nerdist Industries?",
+      "What podcast was Peter Levin a guest on?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "What podcast was the cheif executive officer of Nerdist Industries a guest on?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Nerdist Industries",
+            "score": 0.6746
+          },
+          {
+            "title": "The Nerdist Podcast",
+            "score": 0.6199
+          }
+        ],
+        "new_titles": [
+          "Nerdist Industries",
+          "The Nerdist Podcast"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Nerdist Industries",
+          "The Nerdist Podcast"
+        ],
+        "decision": "next_question",
+        "next_question": "Who is the chief executive officer of Nerdist Industries?"
+      },
+      {
+        "hop": 2,
+        "query": "Who is the chief executive officer of Nerdist Industries?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Nerdist News",
+            "score": 0.44
+          },
+          {
+            "title": "Bobby Mehta",
+            "score": 0.3746
+          }
+        ],
+        "new_titles": [
+          "Nerdist News",
+          "Bobby Mehta"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "Nerdist Industries",
+          "The Nerdist Podcast",
+          "Nerdist News",
+          "Bobby Mehta"
+        ],
+        "decision": "next_question",
+        "next_question": "What podcast was Peter Levin a guest on?"
+      },
+      {
+        "hop": 3,
+        "query": "What podcast was Peter Levin a guest on?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Comedy Film Nerds",
+            "score": 0.4995
+          },
+          {
+            "title": "The Drop-In (podcast)",
+            "score": 0.4704
+          }
+        ],
+        "new_titles": [
+          "Comedy Film Nerds",
+          "The Drop-In (podcast)"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "Nerdist Industries",
+          "The Nerdist Podcast",
+          "Nerdist News",
+          "Bobby Mehta",
+          "Comedy Film Nerds",
+          "The Drop-In (podcast)"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5a774e9c55429972597f14f3",
+    "question": "David Huntsinger has worked with this gospel singer born in the month of July?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Larnelle Harris",
+    "gold_supporting_facts": [
+      [
+        "David Huntsinger",
+        4
+      ],
+      [
+        "Larnelle Harris",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "David Huntsinger",
+      "Larnelle Harris"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Steve Green",
+    "pred_supporting_facts": [
+      [
+        "David Huntsinger",
+        4
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "David Huntsinger",
+      "Karen Clark Sheard",
+      "Charles Charamba",
+      "Kierra Sheard",
+      "Muyiwa Olarewaju",
+      "J-Shin"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "David Huntsinger"
+      ],
+      "gold_missed": [
+        "Larnelle Harris"
+      ]
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.6666666666666666,
+      "sp_precision": 1.0,
+      "sp_recall": 0.5,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "What is the birth month of Sandi Patti?",
+      "What is the birth month of Steve Green?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "David Huntsinger has worked with this gospel singer born in the month of July?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "David Huntsinger",
+            "score": 0.4599
+          },
+          {
+            "title": "Karen Clark Sheard",
+            "score": 0.4263
+          }
+        ],
+        "new_titles": [
+          "David Huntsinger",
+          "Karen Clark Sheard"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "David Huntsinger",
+          "Karen Clark Sheard"
+        ],
+        "decision": "next_question",
+        "next_question": "What is the birth month of Sandi Patti?"
+      },
+      {
+        "hop": 2,
+        "query": "What is the birth month of Sandi Patti?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Charles Charamba",
+            "score": 0.1768
+          },
+          {
+            "title": "Kierra Sheard",
+            "score": 0.1656
+          }
+        ],
+        "new_titles": [
+          "Charles Charamba",
+          "Kierra Sheard"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "David Huntsinger",
+          "Karen Clark Sheard",
+          "Charles Charamba",
+          "Kierra Sheard"
+        ],
+        "decision": "next_question",
+        "next_question": "What is the birth month of Steve Green?"
+      },
+      {
+        "hop": 3,
+        "query": "What is the birth month of Steve Green?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Muyiwa Olarewaju",
+            "score": 0.2337
+          },
+          {
+            "title": "J-Shin",
+            "score": 0.2012
+          }
+        ],
+        "new_titles": [
+          "Muyiwa Olarewaju",
+          "J-Shin"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "David Huntsinger",
+          "Karen Clark Sheard",
+          "Charles Charamba",
+          "Kierra Sheard",
+          "Muyiwa Olarewaju",
+          "J-Shin"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5a77c1505542997042120b1b",
+    "question": "Which song was behind the third single on the album  \"A Lot About Livin' (And a Little 'bout Love)\" for two weeks on the country charts?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "\"We'll Burn That Bridge\"",
+    "gold_supporting_facts": [
+      [
+        "We'll Burn That Bridge",
+        0
+      ],
+      [
+        "We'll Burn That Bridge",
+        1
+      ],
+      [
+        "Chattahoochee (song)",
+        1
+      ]
+    ],
+    "gold_titles": [
+      "We'll Burn That Bridge",
+      "Chattahoochee (song)"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Ain't Nothing 'bout You",
+    "pred_supporting_facts": [
+      [
+        "Steers &amp; Stripes",
+        1
+      ],
+      [
+        "Steers &amp; Stripes",
+        2
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "A Lot About Livin' (And a Little 'bout Love)",
+      "She's Got the Rhythm (And I Got the Blues)",
+      "Chattahoochee (song)",
+      "High Lonesome (Randy Travis album)",
+      "Steers &amp; Stripes",
+      "Holler Back"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "Chattahoochee (song)"
+      ],
+      "gold_missed": [
+        "We'll Burn That Bridge"
+      ]
+    },
+    "n_context_paragraphs": 6,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 3,
+    "stop_reason": "hop_limit",
+    "sub_questions": [
+      "What is the third single on the album A Lot About Livin' (And a Little 'bout Love)?",
+      "Which song blocked Chattahoochee from the number one spot on the country charts for two weeks?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "Which song was behind the third single on the album  \"A Lot About Livin' (And a Little 'bout Love)\" for two weeks on the country charts?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "A Lot About Livin' (And a Little 'bout Love)",
+            "score": 0.7078
+          },
+          {
+            "title": "She's Got the Rhythm (And I Got the Blues)",
+            "score": 0.5353
+          }
+        ],
+        "new_titles": [
+          "A Lot About Livin' (And a Little 'bout Love)",
+          "She's Got the Rhythm (And I Got the Blues)"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "A Lot About Livin' (And a Little 'bout Love)",
+          "She's Got the Rhythm (And I Got the Blues)"
+        ],
+        "decision": "next_question",
+        "next_question": "What is the third single on the album A Lot About Livin' (And a Little 'bout Love)?"
+      },
+      {
+        "hop": 2,
+        "query": "What is the third single on the album A Lot About Livin' (And a Little 'bout Love)?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Chattahoochee (song)",
+            "score": 0.4842
+          },
+          {
+            "title": "High Lonesome (Randy Travis album)",
+            "score": 0.4624
+          }
+        ],
+        "new_titles": [
+          "Chattahoochee (song)",
+          "High Lonesome (Randy Travis album)"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "A Lot About Livin' (And a Little 'bout Love)",
+          "She's Got the Rhythm (And I Got the Blues)",
+          "Chattahoochee (song)",
+          "High Lonesome (Randy Travis album)"
+        ],
+        "decision": "next_question",
+        "next_question": "Which song blocked Chattahoochee from the number one spot on the country charts for two weeks?"
+      },
+      {
+        "hop": 3,
+        "query": "Which song blocked Chattahoochee from the number one spot on the country charts for two weeks?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Steers &amp; Stripes",
+            "score": 0.4099
+          },
+          {
+            "title": "Holler Back",
+            "score": 0.3875
+          }
+        ],
+        "new_titles": [
+          "Steers &amp; Stripes",
+          "Holler Back"
+        ],
+        "n_accumulated": 6,
+        "accumulated_titles": [
+          "A Lot About Livin' (And a Little 'bout Love)",
+          "She's Got the Rhythm (And I Got the Blues)",
+          "Chattahoochee (song)",
+          "High Lonesome (Randy Travis album)",
+          "Steers &amp; Stripes",
+          "Holler Back"
+        ],
+        "decision": "forced_answer_hop_limit"
+      }
+    ],
+    "n_unique_paragraphs_used": 6,
+    "n_subquestions": 2
+  },
+  {
+    "id": "5a7d54165542995f4f402256",
+    "question": "A medieval fortress in Dirleton, East Lothian, Scotland borders on the south side of what coastal area?",
+    "type": "bridge",
+    "level": "hard",
+    "gold_answer": "Yellowcraig",
+    "gold_supporting_facts": [
+      [
+        "Yellowcraigs",
+        0
+      ],
+      [
+        "Yellowcraigs",
+        1
+      ],
+      [
+        "Yellowcraigs",
+        2
+      ],
+      [
+        "Dirleton Castle",
+        0
+      ]
+    ],
+    "gold_titles": [
+      "Yellowcraigs",
+      "Dirleton Castle"
+    ],
+    "method": "iterative",
+    "prompt_version": "v2",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "pred_answer": "Firth of Forth",
+    "pred_supporting_facts": [
+      [
+        "Dirleton Kirk",
+        1
+      ]
+    ],
+    "parse_ok": true,
+    "parse_error": null,
+    "n_invalid_citations": 0,
+    "invalid_citations": [],
+    "retrieved_titles": [
+      "Dirleton Castle",
+      "Lothian and Borders",
+      "Dirleton Kirk",
+      "Dirleton"
+    ],
+    "retrieval_recall": {
+      "n_gold": 2,
+      "n_gold_found": 1,
+      "both_gold": false,
+      "any_gold": true,
+      "gold_found": [
+        "Dirleton Castle"
+      ],
+      "gold_missed": [
+        "Yellowcraigs"
+      ]
+    },
+    "n_context_paragraphs": 4,
+    "n_candidate_paragraphs": 10,
+    "short_context": false,
+    "metrics": {
+      "em": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "sp_em": 0.0,
+      "sp_f1": 0.0,
+      "sp_precision": 0.0,
+      "sp_recall": 0.0,
+      "joint_em": 0.0,
+      "joint_f1": 0.0,
+      "joint_precision": 0.0,
+      "joint_recall": 0.0
+    },
+    "n_hops": 2,
+    "stop_reason": "model_can_answer",
+    "sub_questions": [
+      "What coastal area does Dirleton Castle border on the south side?"
+    ],
+    "hops": [
+      {
+        "hop": 1,
+        "query": "A medieval fortress in Dirleton, East Lothian, Scotland borders on the south side of what coastal area?",
+        "is_subquestion": false,
+        "retrieved": [
+          {
+            "title": "Dirleton Castle",
+            "score": 0.7578
+          },
+          {
+            "title": "Lothian and Borders",
+            "score": 0.7069
+          }
+        ],
+        "new_titles": [
+          "Dirleton Castle",
+          "Lothian and Borders"
+        ],
+        "n_accumulated": 2,
+        "accumulated_titles": [
+          "Dirleton Castle",
+          "Lothian and Borders"
+        ],
+        "decision": "next_question",
+        "next_question": "What coastal area does Dirleton Castle border on the south side?"
+      },
+      {
+        "hop": 2,
+        "query": "What coastal area does Dirleton Castle border on the south side?",
+        "is_subquestion": true,
+        "retrieved": [
+          {
+            "title": "Dirleton Kirk",
+            "score": 0.5486
+          },
+          {
+            "title": "Dirleton",
+            "score": 0.5232
+          }
+        ],
+        "new_titles": [
+          "Dirleton Kirk",
+          "Dirleton"
+        ],
+        "n_accumulated": 4,
+        "accumulated_titles": [
+          "Dirleton Castle",
+          "Lothian and Borders",
+          "Dirleton Kirk",
+          "Dirleton"
+        ],
+        "decision": "can_answer"
+      }
+    ],
+    "n_unique_paragraphs_used": 4,
+    "n_subquestions": 1
+  }
+]
