@@ -322,9 +322,9 @@ Everything ran on a free tier of 15 requests a minute, 250K tokens a minute and 
 
 - Batching. The daily limit counts requests, not questions, so several questions go in one request and each answer is tagged with its `question_id`. The batch size is 5 for the single-call conditions and 2 to 3 for the iterative hops. I kept it smaller there because the follow-up questions are what's being tested, and other questions in the same prompt could influence them. Every ID is checked in the response, and missing ones are retried in smaller batches, down to one at a time.
 - Caching per question. The cache key covers one question's own prompt (provider, model, prompt version, hop, question ID), not the batch it was sent in. Changing the batch size costs nothing, and the 20-question trial was reused when I scaled to 200, because the first 20 questions always form the same batches.
-- Quota handling. When the per-minute limit is hit, the run waits and retries. When the daily limit is hit, it stops and reports how far it got, since that limit takes hours to reset. The next run continues from there.
+- Quota handling. On a per-minute 429, the run waits and retries. On a per-day 429, it stops and reports how far it got, since that limit takes hours to reset. The next run continues from there.
 
-In the full run: 241 requests, 0 parse failures, 0 rate-limit errors, 0 API errors and 0 retries for missing IDs.
+In the full run: 241 requests, 0 parse failures, 0 rate-limit 429s, 0 API errors and 0 retries for missing IDs.
 
 ## Running it
 

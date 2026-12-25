@@ -206,7 +206,7 @@ if __name__ == "__main__":
         print()
         print(f"  NOTE: {len(report['short_context'])} examples ship with an incomplete distractor")
         print("        set (a real HotpotQA dev artifact, not an indexing bug). They are kept so")
-        print("        the sample is always the first n examples, but retrieval is easy on")
+        print("        the sample is always the first 300 examples, but retrieval is easy on")
         print("        them and they are flagged in the results as `short_context`:")
         for ex_id, n_para in report["short_context"]:
             ex = next(e for e in examples if e["id"] == ex_id)

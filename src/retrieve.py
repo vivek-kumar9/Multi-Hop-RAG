@@ -24,7 +24,7 @@ _PARA_CACHE_PATH = os.path.join(_ROOT, "cache", "paragraph_embeddings.npz")
 def paragraph_text(paragraph: dict[str, Any]) -> str:
     """Join a paragraph's sentences into one string for the embedding.
 
-    The title is left out. The first sentence usually names it anyway ("Scott Derrickson
+    The title is left out. Sentence 0 usually names it anyway ("Scott Derrickson
     (born ...) is an American director").
     """
     return " ".join(s.strip() for s in paragraph["sentences"])
