@@ -1,7 +1,7 @@
-"""Offline pipeline test using a mocked Gemini client.
+"""Offline test of the pipeline with a fake Gemini client.
 
-Covers retrieval, batching, the hop loop, stopping conditions, citation
-validation, scoring and record assembly without any API calls.
+Covers retrieval, batching, the hop loop, the stopping conditions, citation checks,
+scoring and result records, without any API calls.
 
     python -m tests.test_pipeline_mock
 """
@@ -37,17 +37,17 @@ def ids_in(user: str) -> list[str]:
 
 
 def fresh_cache() -> None:
-    """Wipe the test cache so each scenario starts from a known-cold state.
+    """Clear the test cache so each scenario starts fresh.
 
-    Without this, scenarios contaminate each other - and in one real case they
-    legitimately share keys, since `gold` and `baseline` build an identical prompt
-    whenever top-2 retrieval happens to return exactly the gold pair in order.
+    Without this, scenarios affect each other. `gold` and `baseline` even share cache
+    keys when top-2 retrieval happens to return exactly the gold pair, because the
+    prompts are then identical.
     """
     shutil.rmtree(llm.CACHE_DIR, ignore_errors=True)
 
 
 class MockGemini:
-    """Stands in for llm._generate. Builds a schema-shaped array response."""
+    """Replaces llm._generate. Returns an array that matches the schema."""
 
     def __init__(self, responder, drop: set[str] | None = None):
         self.responder = responder
@@ -118,7 +118,8 @@ def main() -> int:
             "token budget overrides batch size, never packs past the limit",
         )
 
-        # Prefix stability keeps earlier batches reusable from cache as n grows.
+        # The first n questions must always form the same batches, so earlier results
+        # stay in the cache.
         items200 = [(f"q{i}", f"block {i}" * 20) for i in range(200)]
         first20 = llm.plan_batches(items200[:20], "sys", 5)
         of200 = llm.plan_batches(items200, "sys", 5)
@@ -389,7 +390,7 @@ def main() -> int:
         check(all(r["parse_ok"] for r in records), "final answer parsed, so not marked a parse failure")
 
         print()
-        print("Method: iterative - mixed population (the realistic case)")
+        print("Method: iterative - questions that stop at different hops")
         fresh_cache()
 
         answers_early = {e["id"] for e in examples[::3]}
@@ -402,8 +403,8 @@ def main() -> int:
                         "question_id": qid, "can_answer": True, "answer": "done-early",
                         "supporting_sentences": [{"title": "T", "sent_id": 0}], "next_question": "",
                     }
-                # Must differ per hop, or the repeat detector correctly fires and
-                # the question stops before reaching the hop limit.
+                # Has to differ per hop, or the repeat check stops the question before
+                # the hop limit.
                 hop_seen[qid] = hop_seen.get(qid, 0) + 1
                 nth = hop_seen[qid]
                 return {

@@ -1,20 +1,18 @@
-"""Iterative decomposition.
+"""The decomposition loop.
 
-Per question:
-  1. Retrieve top-k for the current query and append to accumulated context
-  2. Ask the model whether it can answer. If not, it returns one follow-up
-     sub-question
-  3. The sub-question becomes the next query
-  4. On the final hop, force an answer from all accumulated context
+For each question:
+  1. Retrieve the top-k paragraphs for the current query and add them to the context
+  2. Ask the model if it can answer. If not, it writes one follow-up question
+  3. The follow-up question becomes the next query
+  4. On the last hop, the model has to answer from the context it has
 
-Batching inverts the control flow: rather than walking one question through its
-hops, the run advances every question through hop 1, then all survivors through
-hop 2, so each hop is one set of batched requests. Per-question semantics match
-the sequential version; only the order of API calls differs.
+To save requests, all questions go through hop 1 together, then the ones still open go
+through hop 2, and so on. The result for each question is the same as running it alone.
+Only the order of the API calls changes.
 
-Batch sizes are smaller here than for the single-call methods. Sub-question
-generation is the mechanism under test, so fewer neighbours share a context
-window.
+Batches are smaller here than in the single-call methods, because the follow-up
+questions are what's being tested and other questions in the prompt could influence
+them.
 """
 
 from __future__ import annotations
@@ -35,11 +33,10 @@ def _token_set(text: str) -> set[str]:
 
 
 def is_repeat(candidate: str, previous: Sequence[str]) -> tuple[bool, str | None]:
-    """Is this sub-question near-identical to one already asked?
+    """Has almost the same follow-up question been asked before?
 
-    Exact match after normalization catches verbatim repeats; high token-set
-    overlap catches rephrasings of the same question. Both indicate a loop, and
-    the answer step is forced.
+    An exact match after normalization catches repeats, and a high token overlap catches
+    rewordings. Either means the loop is stuck, so the model is asked to answer.
     """
     norm_candidate = normalize_answer(candidate)
     if not norm_candidate:
@@ -57,7 +54,7 @@ def is_repeat(candidate: str, previous: Sequence[str]) -> tuple[bool, str | None
 
 
 class _State:
-    """Per-question working state as it advances through hops."""
+    """What is known about one question as it goes through the hops."""
 
     __slots__ = (
         "example", "query", "accumulated", "seen_titles", "sub_questions",
@@ -88,7 +85,7 @@ def run_iterative(
     batch_size: int = 3,
     on_progress: Callable[[int, int], None] | None = None,
 ) -> list[dict[str, Any]]:
-    """Run the decomposition loop over many questions, hop-synchronised and batched."""
+    """Run the loop over many questions, one hop at a time, in batches."""
     states = {ex["id"]: _State(ex) for ex in examples}
     total = len(examples)
 
@@ -122,7 +119,7 @@ def run_iterative(
         hop_entries = {s.example["id"]: retrieve_and_accumulate(s, hop) for s in active}
 
         if hop >= max_hops:
-            # Final hop: no decision, everyone still active is forced to answer.
+            # Last hop: everything still open has to be answered.
             for state in active:
                 entry = hop_entries[state.example["id"]]
                 entry["decision"] = "forced_answer_hop_limit"
@@ -157,8 +154,8 @@ def run_iterative(
             )
 
             if not response["parse_ok"]:
-                # An unparseable decision is not scored as a wrong answer; fall
-                # through to the forced-answer step with the current context.
+                # If the decision can't be parsed, don't count it as a wrong answer. Ask
+                # for an answer with the context so far.
                 entry["decision"] = "parse_failure"
                 state.hops_log.append(entry)
                 state.status = "needs_forced"

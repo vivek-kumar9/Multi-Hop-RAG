@@ -1,13 +1,11 @@
-"""Prompt construction and versioning.
+"""Prompts and their version.
 
-PROMPT_VERSION is bumped on every prompt change and goes into both the cache key
-and every saved result, so results stay traceable to the prompt that produced
-them.
+PROMPT_VERSION changes with every prompt edit. It is part of the cache key and of every
+saved result, so each result can be traced to its prompt.
 
-v1 - Anthropic, prompt-instructed JSON, one question per call
-v2 - Gemini, native structured output (response_schema), batched questions per
-     call. Output-format instructions were dropped from the prompt text since
-     the schema enforces shape; only content rules remain.
+v1 - Anthropic, JSON format described in the prompt, one question per call
+v2 - Gemini, structured output (response_schema), several questions per call. The format
+instructions were removed from the prompt because the schema covers them.
 """
 
 from __future__ import annotations

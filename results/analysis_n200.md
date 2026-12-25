@@ -4,7 +4,7 @@ HotpotQA `distractor` / `validation`, first 200 questions, fixed order. Model `g
 
 Sample composition: 166 bridge (83.0%), 34 comparison (17.0%).
 
-## Headline results
+## Results
 
 | method | answer EM | answer F1 | sup-fact EM | sup-fact F1 | joint EM | joint F1 |
 |---|---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Sample composition: 166 bridge (83.0%), 34 comparison (17.0%).
 | Iterative (decomposition) | 0.625 | 0.767 | 0.265 | 0.666 | 0.210 | 0.567 |
 | Gold context (ceiling) | 0.740 | 0.850 | 0.445 | 0.808 | 0.355 | 0.703 |
 
-## Primary breakdown: bridge vs comparison
+## Bridge vs comparison
 
-> Hypothesis, stated before the run: iterative decomposition should improve bridge questions substantially and comparison questions much less. Bridge questions chain - the second entity is unknown until the first is resolved, which single-shot retrieval cannot do. Comparison questions name both entities up front.
+> My hypothesis before the run: iterative decomposition should help bridge questions a lot and comparison questions much less. In a bridge question the second entity is unknown until the first is found, so one search can't get both. A comparison question names both entities.
 
 | method | bridge answer F1 | comparison answer F1 | bridge joint F1 | comparison joint F1 |
 |---|---|---|---|---|
@@ -33,8 +33,8 @@ Baseline to iterative:
 | bridge | 166 | +0.284 | +0.228 |
 | comparison | 34 | +0.069 | +0.142 |
 
-Comparison subset, excluding short-context examples.
-A few HotpotQA dev examples ship with fewer than 10 paragraphs. Retrieval is trivially easy there, so they are excluded here as a robustness check.
+Comparison questions without the short-context examples.
+A few HotpotQA dev examples come with fewer than 10 paragraphs, which makes retrieval trivially easy. This table leaves them out to see if the result changes.
 
 | method | comparison F1 (all) | n | comparison F1 (full context only) | n |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ A few HotpotQA dev examples ship with fewer than 10 paragraphs. Retrieval is tri
 
 ## Retrieval recall
 
-Measured independently of answer quality: did the paragraphs given to the model contain the gold pair? Separates retrieval failure from generation failure.
+Did the paragraphs given to the model include both gold ones? This looks at retrieval only, not at the answers.
 
 | method | both gold | one gold | neither | mean gold found | mean unique paragraphs |
 |---|---|---|---|---|---|
@@ -64,16 +64,16 @@ Retrieval recall by question type (both gold found):
 | Iterative (decomposition) | 68.7% | 88.2% |
 | Gold context (ceiling) | 100.0% | 100.0% |
 
-## The context-budget control
+## Iterative vs top-6
 
-Iterative accumulates paragraphs across hops, so it can end up with more context than a top-2 baseline. If the gain came from context volume rather than better queries, a single-shot retriever with the same budget would match it. `top6` is that control.
+Iterative collects paragraphs over several hops, so it can end up with more context than the top-2 baseline. If the gain came only from more context, a single search with the same budget would do just as well. `top6` checks that.
 
 - Iterative uses 3.41 unique paragraphs on average (after cross-hop deduplication), against 6.00 for the top-6 control.
 - Iterative answer F1 0.767 vs top-6 0.675 (+0.092); joint F1 0.567 vs 0.494 (+0.072).
 
-Verdict: Iterative scores higher at a smaller context budget, which attributes the gain to query decomposition rather than context volume.
+Iterative scores higher with less context, so the gain comes from decomposition and not from reading more text.
 
-Hops used, and whether more hops score better:
+Scores by number of hops used:
 
 | hops used | n | answer F1 | joint F1 | both-gold recall |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ Hops used, and whether more hops score better:
 | 2 | 87 | 0.840 | 0.646 | 90.8% |
 | 3 | 27 | 0.520 | 0.343 | 48.1% |
 
-This is selection rather than causation: questions answerable at hop 1 are the easier ones, so lower scores at higher hop counts reflect question difficulty, not harm caused by additional hops.
+More hops don't cause lower scores. Questions answered at hop 1 are the easier ones, and the ones that need more hops are harder.
 
 Stopping reasons:
 
@@ -91,26 +91,26 @@ Stopping reasons:
 | `hop_limit` | 27 | 13.5% |
 | `repeated_subquestion` | 3 | 1.5% |
 
-## Closed-book control and retrieval quality
+## No context vs retrieval
 
-The closed-book condition scores 0.547 answer F1 with no context. HotpotQA is a public 2018 dataset, so a large part of this is recall of memorized answers rather than reasoning.
+With no context, the model scores 0.547 answer F1. HotpotQA has been public since 2018, so a large part of this is memorized answers, not reasoning.
 
 | baseline retrieval outcome | n | baseline answer F1 | closed-book answer F1 | delta |
 |---|---|---|---|---|
 | found both gold | 52 | 0.864 | 0.662 | +0.202 |
 | missed at least one | 148 | 0.399 | 0.507 | -0.108 |
 
-Closed-book scores higher than the retrieval baseline on 40/200 questions (20.0%). Successful retrieval is worth a large positive margin; failed retrieval supplies wrong context that overrides correct parametric answers.
+The model does better without context than with the retrieval baseline on 40/200 questions (20.0%). Good retrieval helps a lot. Failed retrieval hurts, because the wrong context overrides an answer the model already knew.
 
-Answer EM/F1 are inflated equally across all conditions, so relative comparisons hold but absolute values would not transfer to unseen data. Supporting-fact and joint metrics are unaffected, since sentence numbering exists only in the prompt and cannot be recalled from training. Joint F1 is therefore the more reliable metric here.
+Answer EM and F1 are too high in every condition, so comparing the methods is fair, but the absolute numbers wouldn't carry over to unseen data. Supporting-fact and joint metrics are not affected, because the sentence numbers exist only in the prompt and can't come from memory. That makes joint F1 the more reliable metric here.
 
 ## Breakdown by difficulty level
 
-Not reportable. Every question in the HotpotQA distractor validation split carries `level = hard` - all 200 in this sample and all 7,405 in the full split. The easy and medium labels exist only in the train split, so this breakdown has a single cell.
+There is no breakdown to show. Every question in the HotpotQA distractor validation split is `level = hard`: all 200 in this sample and all 7,405 in the full split. The easy and medium labels exist only in the train split.
 
 ## Parse failures and citation validity
 
-Reported separately from accuracy, since a parse failure and an accuracy drop are indistinguishable once aggregated.
+Reported separately, because once averaged in, a parse failure looks the same as a drop in accuracy.
 
 | method | parse failures | rate | questions with invalid citations | mean invalid per question |
 |---|---|---|---|---|
@@ -122,9 +122,9 @@ Reported separately from accuracy, since a parse failure and an accuracy drop ar
 
 ## Error analysis candidates
 
-In the distractor setting the gold paragraphs are always among the 10 candidates, so every failure is one of retrieval, decomposition or synthesis rather than availability. Listed below are questions where iterative scored zero answer F1, sorted so cases with successful retrieval come first.
+The gold paragraphs are always among the 10 candidates, so every failure comes from retrieval, decomposition or answering. These are questions where iterative scored zero on answer F1, with the ones where retrieval worked first.
 
-Total iterative failures (answer F1 = 0): 31/200. Of those, 9 had both gold paragraphs successfully retrieved, making them synthesis rather than retrieval failures.
+Total iterative failures (answer F1 = 0): 31/200. Of those, 9 had both gold paragraphs retrieved, so the mistake there was in the answer and not in retrieval.
 
 1. `5a713ea95542994082a3e6e4` (bridge, 2/2 gold retrieved, stop: `model_can_answer`)
 - Q: Alvaro Mexia had a diplomatic mission with which tribe of indigenous people?
@@ -231,9 +231,3 @@ Total iterative failures (answer F1 = 0): 31/200. Of those, 9 had both gold para
 - gold: `Yellowcraig`  |  predicted: `Firth of Forth`
 - retrieved: ['Dirleton Castle', 'Lothian and Borders', 'Dirleton Kirk', 'Dirleton']
 - gold paragraphs: ['Yellowcraigs', 'Dirleton Castle']
-
-## Charts
-
-![answer_f1_by_type.png](figures/answer_f1_by_type.png)
-
-![retrieval_recall.png](figures/retrieval_recall.png)

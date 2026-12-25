@@ -1,10 +1,10 @@
-"""Entry point: python run.py --method baseline|iterative|nocontext|top6|gold|all --n 200
+"""Runs the experiments: python run.py --method baseline|iterative|nocontext|top6|gold|all
+--n 200
 
-With --method all, baseline and iterative run first so the main comparison is on
-disk before the controls, in case the daily request quota runs out partway.
+With --method all, baseline and iterative run first. If the daily quota runs out
+partway, the main comparison is already saved.
 
-Per-question results are cached, so re-running the same command after a quota
-reset skips completed work.
+Results are cached per question, so running the same command again skips finished work.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from src.retrieve import Retriever
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RESULTS_DIR = os.path.join(ROOT, "results")
 
-# baseline and iterative first: if the quota dies, the comparison still stands.
+# baseline and iterative first, in case the daily quota runs out
 METHOD_ORDER = ["baseline", "iterative", "nocontext", "top6", "gold"]
 
 SINGLE_CALL_BATCH = 5
@@ -43,7 +43,7 @@ def result_path(method: str, n: int, tag: str = "") -> str:
 
 
 def _count_uncached(items: Sequence[tuple[str, str]], system: str, schema: dict, hop: int, max_batch: int) -> int:
-    """Exact request count for a set of items, accounting for what is already cached."""
+    """Number of requests needed for these items, not counting what is already cached."""
     schema_key = schemas.schema_name(schema)
     pending = [
         (qid, block)
@@ -61,12 +61,11 @@ def _count_uncached(items: Sequence[tuple[str, str]], system: str, schema: dict,
 def estimate_requests(
     examples: Sequence[dict[str, Any]], retriever: Retriever, methods: Sequence[str]
 ) -> dict[str, Any]:
-    """Predict request cost per condition before spending any of the daily quota.
+    """How many requests each condition will need, worked out before any quota is spent.
 
-    Single-call conditions are exact: the batches are planned for real, against the
-    real prompts, minus anything already cached. Iterative is a range, because how
-    many questions need a second hop is a property of the model's answers and is
-    not knowable in advance.
+    The single-call conditions are exact, because the real batches are planned and
+    cached items are left out. Iterative is a range, since the number of questions that
+    need a second hop depends on the model's answers.
     """
     report: dict[str, Any] = {"per_method": {}, "total_min": 0, "total_max": 0}
 
@@ -159,9 +158,8 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
     for r in records:
         by_type.setdefault(r["type"], []).append(r)
 
-    # Comparison questions reported twice. The short-context examples ship with an
-    # incomplete distractor set, so retrieval is trivially easy on them and they
-    # flatter every retrieval-based arm.
+    # Comparison questions are reported twice. Short-context examples have fewer
+    # distractors, which makes retrieval easy and raises the scores.
     comparison = by_type.get("comparison", [])
     comparison_full = [r for r in comparison if not r.get("short_context")]
 
@@ -259,7 +257,7 @@ def print_summary(method: str, summary: dict[str, Any]) -> None:
 
 
 def print_records(records: list[dict[str, Any]], limit: int | None = None) -> None:
-    """Per-question detail for manual inspection before scaling a run."""
+    """Print each question in detail, to check a small run by hand."""
     for i, r in enumerate(records if limit is None else records[:limit]):
         m = r.get("metrics", {})
         print()

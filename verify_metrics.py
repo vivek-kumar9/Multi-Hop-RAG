@@ -1,15 +1,13 @@
-"""Metric validation. Run before any experiment.
+"""Checks the metrics. Run before any experiment.
 
-Three checks:
-  1. Gold answers and gold supporting facts fed back as predictions -> every metric 1.0
+  1. Gold answers and supporting facts used as predictions -> every metric 1.0
   2. Empty predictions -> every metric 0.0
-  3. Yes/no answers -> F1 forced to 0 rather than given partial credit
+  3. Yes/no answers -> F1 is 0, with no partial credit
 
-Check 3 needs care. Predicting "yes" against a gold of "no" scores 0 under plain
-token overlap too, since the token sets are disjoint, so that case alone proves
-nothing. Verbose forms such as "yes, they are" against gold "yes" are what leak
-credit through the shared token, so every case is scored both with and without
-the special case.
+For check 3, "yes" against a gold "no" proves nothing, since plain token overlap also
+gives 0. Longer forms such as "yes, they are" against "yes" are the ones that get
+partial credit through the shared word, so every case is scored with and without the
+special case.
 """
 
 from __future__ import annotations
@@ -25,9 +23,8 @@ FAIL = "FAIL"
 
 
 def _f1_without_yesno_trap(prediction: str, ground_truth: str) -> float:
-    """Deliberately-wrong F1: plain token overlap, no yes/no special-case.
-
-    Exists only to demonstrate what the official special-case prevents.
+    """Plain token overlap without the yes/no rule. Wrong on purpose, to show what the rule
+    changes.
     """
     pred_tokens = metrics.normalize_answer(prediction).split()
     gold_tokens = metrics.normalize_answer(ground_truth).split()
@@ -104,7 +101,7 @@ def main() -> int:
 
     # ---------------------------------------------------------------- check 3
     print()
-    print("CHECK 3 - The yes/no trap: F1 forced to 0, not partial credit")
+    print("CHECK 3 - Yes/no answers: F1 is 0, with no partial credit")
     print("-" * 78)
     print(f"  {'prediction':<26} {'gold':<8} {'naive F1':>9} {'official F1':>12}  expect  status")
 
@@ -114,7 +111,7 @@ def main() -> int:
         ("no", "yes", 0.0),
         ("yes", "yes", 1.0),
         ("no", "no", 1.0),
-        # These are the ones that expose a missing special-case:
+        # These would get partial credit without the rule:
         ("yes, they are", "yes", 0.0),
         ("yes", "yes, they are", 0.0),
         ("no, they are not", "no", 0.0),
@@ -157,7 +154,7 @@ def main() -> int:
     )
     n_comp = sum(1 for ex in examples if ex["type"] == "comparison")
     print()
-    print("  Exposure in this sample (why the trap matters here):")
+    print("  Yes/no questions in this sample:")
     print(f"    questions with yes/no gold answers : {n_yesno}/{len(examples)}")
     print(
         f"    of which comparison-type           : {n_yesno_comp}/{n_comp} comparison questions "

@@ -1,16 +1,14 @@
-"""Single-call methods.
+"""The four single-call conditions.
 
-Four conditions share one code path, differing only in which paragraphs reach
-the prompt:
+They share the same code and differ only in which paragraphs go into the prompt:
 
-  nocontext  - no paragraphs (closed-book control)
-  baseline   - top-2 by cosine similarity to the original question
-  top6       - top-6 by cosine similarity (equal-context-budget control)
+  nocontext  - no paragraphs
+  baseline   - top-2 by cosine similarity to the question
+  top6       - top-6 by cosine similarity
   gold       - the 2 gold paragraphs (upper bound)
 
-top6 controls for context volume. Iterative accumulates up to 6 paragraphs
-across 3 hops while the baseline sees 2, so top6 gives a single-shot retriever
-the same paragraph budget and separates decomposition from context size.
+top6 is there because iterative can collect up to 6 paragraphs over 3 hops while the
+baseline sees 2. It shows how much of the gain comes from more context alone.
 """
 
 from __future__ import annotations
@@ -30,11 +28,11 @@ METHOD_K = {"baseline": 2, "top6": 6}
 def validate_citations(
     predicted: Sequence[tuple[str, int]], available: Sequence[dict[str, Any]]
 ) -> tuple[list[tuple[str, int]], list[tuple[str, int]]]:
-    """Split predicted citations by whether they resolve against the shown context.
+    """Split predicted citations into those that exist in the shown context and those that
+    don't.
 
-    Both halves are returned. Invalid citations are still scored as false
-    positives, matching the official scorer; the count is kept separately as a
-    format-compliance diagnostic.
+    Invalid ones still count as false positives, as in the official scorer. The count is
+    kept to see how often the model gets the format wrong.
     """
     resolvable = {
         (para["title"], i) for para in available for i in range(len(para["sentences"]))
@@ -55,7 +53,7 @@ def build_record(
     parse_error: str | None,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Assemble one scored per-question result record."""
+    """Build the scored result record for one question."""
     _, invalid = validate_citations(pred_sp, context_paragraphs)
     gold = gold_titles(example)
 
@@ -97,7 +95,7 @@ def build_record(
 def select_paragraphs(
     example: dict[str, Any], retriever: Retriever | None, method: str
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Choose the context paragraphs for a single-call method. Returns (paragraphs, hop_log)."""
+    """Pick the paragraphs for a single-call method. Returns (paragraphs, hop_log)."""
     if method == "nocontext":
         return [], [{"hop": 0, "query": "<no retrieval>", "retrieved": []}]
 
@@ -131,7 +129,7 @@ def run_single_call_method(
     batch_size: int = 5,
     on_progress: Callable[[int, int], None] | None = None,
 ) -> list[dict[str, Any]]:
-    """Run one of the single-call conditions over many questions, batched."""
+    """Run one single-call condition over many questions, in batches."""
     assert method in SINGLE_CALL_METHODS, f"unknown single-call method: {method}"
 
     contexts: dict[str, list[dict[str, Any]]] = {}

@@ -1,9 +1,9 @@
 """Dense retrieval over the 10 candidate paragraphs.
 
-Retrieval is a 10x384 matrix and a dot product, so no index is used.
+It's a 10x384 matrix and a dot product, so there is no index.
 
-Paragraph embeddings are cached by question ID: the baseline and iterative runs
-both need them, and the iterative run needs them once per hop.
+Paragraph embeddings are cached by question ID, because the baseline and every hop of
+the iterative run use the same ones.
 """
 
 from __future__ import annotations
@@ -22,17 +22,16 @@ _PARA_CACHE_PATH = os.path.join(_ROOT, "cache", "paragraph_embeddings.npz")
 
 
 def paragraph_text(paragraph: dict[str, Any]) -> str:
-    """Concatenate a paragraph's sentences into one string for embedding.
+    """Join a paragraph's sentences into one string for the embedding.
 
-    Titles are excluded. In HotpotQA the first sentence of a paragraph usually
-    states the title entity anyway ("Scott Derrickson (born ...) is an American
-    director"), so the title adds little over sentence 0.
+    The title is left out. The first sentence usually names it anyway ("Scott Derrickson
+    (born ...) is an American director").
     """
     return " ".join(s.strip() for s in paragraph["sentences"])
 
 
 class Retriever:
-    """Cosine-similarity retriever with a disk-backed paragraph-embedding cache."""
+    """Cosine-similarity search with paragraph embeddings cached on disk."""
 
     def __init__(self, cache_path: str = _PARA_CACHE_PATH, device: str | None = None):
         self._model = None
@@ -80,8 +79,8 @@ class Retriever:
             if not self._dirty:
                 return
             os.makedirs(os.path.dirname(self._cache_path), exist_ok=True)
-            # np.savez_compressed appends '.npz' unless the name already ends in it,
-            # so the temp name must too or the file lands somewhere unexpected.
+            # np.savez_compressed adds '.npz' if the name doesn't end in it, so the temp
+            # name has to end in it too.
             tmp = f"{self._cache_path}.tmp.npz"
             np.savez_compressed(tmp, **self._para_cache)
             os.replace(tmp, self._cache_path)
@@ -113,7 +112,7 @@ class Retriever:
         return vector
 
     def warm(self, examples: Sequence[dict[str, Any]], batch: int = 64) -> None:
-        """Pre-embed all paragraphs for a set of examples in a few large batches."""
+        """Embed the paragraphs of many examples in a few large batches."""
         pending = [ex for ex in examples if ex["id"] not in self._para_cache]
         if not pending:
             return
@@ -141,8 +140,8 @@ class Retriever:
     ) -> list[dict[str, Any]]:
         """Top-k paragraphs by cosine similarity to `query`.
 
-        `exclude_titles` suppresses paragraphs accumulated in earlier hops so a
-        later hop retrieves new material rather than repeating itself.
+        `exclude_titles` leaves out paragraphs found in earlier hops, so each hop brings
+        new ones.
         """
         para_vectors = self.paragraph_embeddings(example)
         query_vector = self.query_embedding(query)
@@ -170,7 +169,7 @@ class Retriever:
 
 
 def retrieval_recall(retrieved_titles: Sequence[str], gold_titles: Sequence[str]) -> dict[str, Any]:
-    """Did retrieval surface the gold paragraphs? Logged separately from answer quality."""
+    """Which gold paragraphs were found. Logged separately from the answer scores."""
     retrieved = set(retrieved_titles)
     gold = set(gold_titles)
     found = retrieved & gold

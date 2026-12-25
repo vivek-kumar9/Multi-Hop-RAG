@@ -1,10 +1,10 @@
 # Significance tests: baseline vs iterative (n=200)
 
-Paired tests over the same 200 questions. Bootstrap: 10,000 resamples, 95% percentile intervals, seed 20260815. Sign test: exact two-sided binomial against p=0.5 over discordant pairs.
+Paired tests over the same 200 questions. Bootstrap: 10,000 resamples, 95% percentile intervals, seed 20260815. Sign test: exact two-sided binomial against p=0.5, using only the questions where the two methods differ.
 
 ## 1. Sign test
 
-Counts questions where iterative beat, lost to, or tied the baseline, and tests whether the win/loss split differs from a fair coin. Ties carry no directional information and are excluded, as in the standard sign test.
+How often iterative beat, lost to or tied with the baseline, and whether that split could just be a coin toss. Ties are left out, as is standard for a sign test.
 
 | metric | subset | n | improved | regressed | tied | p-value |
 |---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Mean delta (iterative - baseline) with a 95% percentile interval.
 
 ## 3. Difference-in-differences: is the bridge gain bigger than the comparison gain?
 
-Two separately significant deltas do not establish that one is larger than the other, so the gap itself is bootstrapped directly. Resampling is stratified within question type.
+Two significant gains don't prove that one is bigger than the other, so the gap itself is bootstrapped. Resampling is done separately within each question type.
 
 | metric | bridge delta | comparison delta | difference-in-differences [95% CI] | bootstrap p |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Two separately significant deltas do not establish that one is larger than the o
 
 ## 4. Iterative vs the top-6 control
 
-The control for context volume, tested to the same standard as the main contrast. `unique paragraphs used` is included so the context-budget gap is a measured quantity with an interval rather than two rounded means.
+Top-6 gets about as much context as iterative can collect, so this gets the same tests as the main comparison. `unique paragraphs used` shows how much less context iterative reads.
 
 Sign test (iterative vs top-6):
 
@@ -79,7 +79,7 @@ Paired bootstrap CIs on iterative minus top-6:
 | unique paragraphs used | bridge | 166 | -2.482 [-2.699, -2.277] (excludes 0) | < 0.0001 |
 | unique paragraphs used | comparison | 34 | -3.000 [-3.412, -2.529] (excludes 0) | < 0.0001 |
 
-Difference-in-differences: does the iterative advantage concentrate on bridge?
+Difference-in-differences: is the iterative advantage larger on bridge questions?
 
 | metric | bridge delta | comparison delta | DiD [95% CI] | bootstrap p |
 |---|---|---|---|---|
@@ -88,20 +88,20 @@ Difference-in-differences: does the iterative advantage concentrate on bridge?
 | both-gold recall | +0.072 | -0.088 | +0.161 [+0.011, +0.315] (excludes 0) | 0.0380 |
 | unique paragraphs used | -2.482 | -3.000 | +0.518 [+0.011, +1.001] (excludes 0) | 0.0444 |
 
-Reading: iterative uses -2.57 paragraphs per question relative to top-6 ([-2.76, -2.37]), while scoring +0.092 answer F1 ([+0.035, +0.151]). A smaller budget together with a higher score separates the effect of decomposition from the effect of context volume.
+Iterative uses -2.57 paragraphs per question relative to top-6 ([-2.76, -2.37]) and scores +0.092 on answer F1 ([+0.035, +0.151]). It does better with less context, so the gain isn't just from reading more.
 
-## 5. Concentration ratio, and the yes/no probe
+## 5. Bridge/comparison ratio and the yes/no check
 
-The headline framing says the gain concentrates on bridge questions. How concentrated depends on which metric you read it on:
+Bridge questions gain more than comparison questions. How much more depends on the metric:
 
 | metric | bridge delta | comparison delta | ratio |
 |---|---|---|---|
 | answer F1 | +0.284 | +0.069 | 4.1x |
 | joint F1 | +0.228 | +0.142 | 1.6x |
 
-Hypothesis for the gap: the comparison arm is where memorization matters most. 17 of 34 comparison questions have a yes/no gold answer, guessable at 50% with no context at all. If the model already knows those answers, better retrieval cannot improve the *answer* - but it can still improve the *citations*, so joint F1 should move even where answer F1 does not.
+First guess: memorization. 17 of 34 comparison questions have a yes/no answer, which anyone can guess right 50% of the time. If the model already knows an answer, better retrieval can't improve the *answer*, but it can still improve the *citations*, so joint F1 would rise even where answer F1 doesn't.
 
-Test: split the comparison arm by whether the gold answer is yes/no.
+To test this, split the comparison questions by whether the gold answer is yes/no.
 
 | comparison subset | n | closed-book answer F1 | delta answer F1 | delta joint F1 | delta both-gold |
 |---|---|---|---|---|---|
@@ -109,13 +109,13 @@ Test: split the comparison arm by whether the gold answer is yes/no.
 | open-ended gold | 17 | 0.711 | +0.078 | +0.143 | +0.353 |
 | all comparison | 34 | 0.767 | +0.069 | +0.142 | +0.382 |
 
-Difference-in-differences within the comparison arm (open-ended minus yes/no, answer F1): +0.020 [-0.137, +0.176] (**straddles 0**), bootstrap p = 0.8638.
+Difference-in-differences between the two halves (open-ended minus yes/no, answer F1): +0.020 [-0.137, +0.176] (**straddles 0**), bootstrap p = 0.8638.
 
-The yes/no split does not discriminate. Both halves of the comparison arm behave the same way: a small answer-F1 gain and a roughly twice-as-large joint-F1 gain. Open-ended comparison questions are nearly as recoverable closed-book (0.711) as yes/no ones (0.824), so guessability is not what separates answer F1 from joint F1 here.
+The guess was wrong. Both halves behave the same way: a small gain on answer F1 and about twice as much on joint F1. Without context the model scores nearly as well on open-ended questions (0.711) as on yes/no ones (0.824), so being easy to guess doesn't explain it.
 
-## 6. Headroom: what actually explains the ratio gap
+## 6. Headroom explains the ratio
 
-A delta is bounded by the room above it. Normalising each gain by the distance from baseline to the gold-context ceiling shows the ratio gap is largely a headroom effect.
+A score can only rise as far as the gold-context ceiling. Dividing each gain by the distance from the baseline to that ceiling explains most of the difference between the two ratios.
 
 | metric | type | closed-book | baseline | iterative | gold ceiling | headroom | captured | % of headroom |
 |---|---|---|---|---|---|---|---|---|
@@ -124,16 +124,16 @@ A delta is bounded by the room above it. Normalising each gain by the distance f
 | joint F1 | bridge | 0.000 | 0.301 | 0.529 | 0.680 | 0.378 | +0.228 | 60% |
 | joint F1 | comparison | 0.000 | 0.609 | 0.751 | 0.817 | 0.208 | +0.142 | 68% |
 
-On answer F1 the comparison arm starts at 87% of its own ceiling against 55% for bridge, leaving only 0.118 of room versus 0.374. On joint F1 the comparison arm captures 68% of its headroom against 60% for bridge - it does proportionally *better*, which is exactly why the joint-F1 difference-in-differences is not distinguishable from zero.
+On answer F1, comparison questions start at 87% of their ceiling against 55% for bridge, which leaves 0.118 of room versus 0.374. On joint F1, comparison captures 68% of its headroom and bridge 60%. In proportion, comparison does slightly better, and that is why the joint-F1 difference-in-differences can't be told apart from zero.
 
-Why is comparison answer-F1 headroom so compressed? Because the answers are already available without retrieval: closed-book scores 0.767 on comparison against a baseline of 0.793 - a difference of -0.025. Retrieval adds almost nothing to comparison *answers*. It adds a great deal to comparison *citations*, which cannot be produced from memory at all. That is the real mechanism behind the two ratios, and it is a property of the whole comparison arm rather than of its yes/no half.
+There is so little room on comparison answers because the model already knows many of them. Without context it scores 0.767 on comparison questions against 0.793 for the baseline, a difference of -0.025. Retrieval adds almost nothing to those *answers*, but a lot to the *citations*, which can't come from memory. This is true of all comparison questions, not only the yes/no ones.
 
-## Verdict
+## Summary
 
-Deltas whose 95% CI straddles zero (not defensible as non-null):
+Gains whose 95% CI includes zero, so they can't be claimed as real:
 
 - answer F1 on comparison: +0.069 [+0.000, +0.157]
 
-- Difference-in-differences on answer F1: +0.215 [+0.105, +0.315] - the bridge/comparison gap IS distinguishable from zero (p = 0.0010).
-- Difference-in-differences on joint F1: +0.086 [-0.015, +0.177] - the bridge/comparison gap is NOT distinguishable from zero (p = 0.0940).
-- Difference-in-differences on both-gold recall: +0.094 [-0.089, +0.271] - the bridge/comparison gap is NOT distinguishable from zero (p = 0.3066).
+- Difference-in-differences on answer F1: +0.215 [+0.105, +0.315]. The bridge/comparison gap is distinguishable from zero (p = 0.0010).
+- Difference-in-differences on joint F1: +0.086 [-0.015, +0.177]. The bridge/comparison gap is not distinguishable from zero (p = 0.0940).
+- Difference-in-differences on both-gold recall: +0.094 [-0.089, +0.271]. The bridge/comparison gap is not distinguishable from zero (p = 0.3066).

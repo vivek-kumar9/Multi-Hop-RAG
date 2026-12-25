@@ -1,7 +1,7 @@
-"""Official HotpotQA metrics.
+"""Official HotpotQA metrics, ported from hotpot_evaluate_v1.py.
 
-Ported from hotpot_evaluate_v1.py. verify_metrics.py re-derives these from gold
-data before any experiment runs, since an error here is silent.
+verify_metrics.py checks them on the gold data before any experiment, because a mistake
+here wouldn't raise an error.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ YES_NO_NOANSWER = {"yes", "no", "noanswer"}
 
 
 def normalize_answer(s: str) -> str:
-    """SQuAD-style normalization: lowercase, strip punctuation and articles."""
+    """SQuAD-style normalization: lowercase, no punctuation, no articles."""
 
     def remove_articles(text: str) -> str:
         return re.sub(r"\b(a|an|the)\b", " ", text)
@@ -35,13 +35,11 @@ def exact_match_score(prediction: str, ground_truth: str) -> float:
 
 
 def answer_prf(prediction: str, ground_truth: str) -> tuple[float, float, float]:
-    """Token-level F1/precision/recall over normalized answers.
+    """Token-level F1, precision and recall on normalized answers.
 
-    Many HotpotQA comparison questions have `yes` or `no` as the gold answer.
-    If either side is yes/no/noanswer and the two do not match exactly, the
-    official scorer returns zero instead of computing token overlap, which
-    prevents answers like "yes, they are" from earning partial credit against a
-    gold of "yes".
+    Many comparison questions have `yes` or `no` as the gold answer. If either side is
+    yes/no/noanswer and they don't match exactly, the official scorer returns zero.
+    Otherwise "yes, they are" would get partial credit against "yes".
     """
     normalized_prediction = normalize_answer(prediction)
     normalized_ground_truth = normalize_answer(ground_truth)
@@ -96,7 +94,7 @@ def joint_metrics(
     sp_precision: float,
     sp_recall: float,
 ) -> tuple[float, float, float, float]:
-    """Joint EM/precision/recall/F1 - the product form used by the official scorer."""
+    """Joint EM, precision, recall and F1, using products as in the official scorer."""
     joint_precision = answer_precision * sp_precision
     joint_recall = answer_recall * sp_recall
     if joint_precision + joint_recall > 0:
@@ -113,7 +111,7 @@ def score_prediction(
     gold_answer: str,
     gold_sp: Iterable[Sequence[Any]],
 ) -> dict[str, float]:
-    """Full metric bundle for one question."""
+    """All metrics for one question."""
     em = exact_match_score(pred_answer, gold_answer)
     f1, precision, recall = answer_prf(pred_answer, gold_answer)
     sp_em, sp_precision, sp_recall, sp_f1 = sp_prf(pred_sp, gold_sp)

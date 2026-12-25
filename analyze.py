@@ -1,7 +1,6 @@
-"""Aggregate results and produce tables, charts and error-analysis candidates.
+"""Makes the result tables, charts and error-analysis list.
 
-Reads the per-question JSON in results/ and needs no API access, so it can be
-rerun freely.
+Reads the per-question JSON in results/ and needs no API access.
 
     python analyze.py --n 200
 """
@@ -54,7 +53,7 @@ def subset(records: Sequence[dict[str, Any]], **conditions: Any) -> list[dict[st
 
 
 def section_headline(results: dict[str, list[dict]], out: list[str]) -> None:
-    out.append("## Headline results\n")
+    out.append("## Results\n")
     out.append(
         "| method | answer EM | answer F1 | sup-fact EM | sup-fact F1 | joint EM | joint F1 |"
     )
@@ -72,12 +71,12 @@ def section_headline(results: dict[str, list[dict]], out: list[str]) -> None:
 
 
 def section_by_type(results: dict[str, list[dict]], out: list[str]) -> None:
-    out.append("## Primary breakdown: bridge vs comparison\n")
+    out.append("## Bridge vs comparison\n")
     out.append(
-        "> Hypothesis, stated before the run: iterative decomposition should improve bridge "
-        "questions substantially and comparison questions much less. Bridge questions chain - "
-        "the second entity is unknown until the first is resolved, which single-shot retrieval "
-        "cannot do. Comparison questions name both entities up front.\n"
+        "> My hypothesis before the run: iterative decomposition should help bridge questions "
+        "a lot and comparison questions much less. In a bridge question the second entity is "
+        "unknown until the first is found, so one search can't get both. A comparison "
+        "question names both entities.\n"
     )
     out.append("| method | bridge answer F1 | comparison answer F1 | bridge joint F1 | comparison joint F1 |")
     out.append("|---|---|---|---|---|")
@@ -107,12 +106,12 @@ def section_by_type(results: dict[str, list[dict]], out: list[str]) -> None:
             out.append(f"| {qtype} | {n} | {d_f1:+.3f} | {d_joint:+.3f} |")
         out.append("")
 
-    # Comparison reported twice: short-context examples have a truncated distractor
-    # set, so retrieval is trivially easy on them and they flatter every arm.
-    out.append("Comparison subset, excluding short-context examples.")
+    # Short-context examples have fewer distractors, which makes retrieval easy and
+    # raises every score, so comparison is also reported without them.
+    out.append("Comparison questions without the short-context examples.")
     out.append(
-        "A few HotpotQA dev examples ship with fewer than 10 paragraphs. Retrieval is trivially "
-        "easy there, so they are excluded here as a robustness check.\n"
+        "A few HotpotQA dev examples come with fewer than 10 paragraphs, which makes "
+        "retrieval trivially easy. This table leaves them out to see if the result changes.\n"
     )
     out.append("| method | comparison F1 (all) | n | comparison F1 (full context only) | n |")
     out.append("|---|---|---|---|---|")
@@ -135,10 +134,9 @@ def section_level(results: dict[str, list[dict]], out: list[str]) -> None:
     if len(levels) == 1:
         only = next(iter(levels))
         out.append(
-            f"Not reportable. Every question in the HotpotQA distractor validation split carries "
-            f"`level = {only}` - all {sum(levels.values())} in this sample and all 7,405 in the "
-            f"full split. The easy and medium labels exist only in the train split, so this "
-            f"breakdown has a single cell.\n"
+            "There is no breakdown to show. Every question in the HotpotQA distractor validation "
+            f"split is `level = {only}`: all {sum(levels.values())} in this sample and all 7,405 "
+            "in the full split. The easy and medium labels exist only in the train split.\n"
         )
     else:
         out.append("| method | " + " | ".join(sorted(levels)) + " |")
@@ -156,8 +154,8 @@ def section_level(results: dict[str, list[dict]], out: list[str]) -> None:
 def section_retrieval(results: dict[str, list[dict]], out: list[str]) -> None:
     out.append("## Retrieval recall\n")
     out.append(
-        "Measured independently of answer quality: did the paragraphs given to the model "
-        "contain the gold pair? Separates retrieval failure from generation failure.\n"
+        "Did the paragraphs given to the model include both gold ones? This looks at "
+        "retrieval only, not at the answers.\n"
     )
     out.append("| method | both gold | one gold | neither | mean gold found | mean unique paragraphs |")
     out.append("|---|---|---|---|---|---|")
@@ -191,11 +189,11 @@ def section_retrieval(results: dict[str, list[dict]], out: list[str]) -> None:
 
 
 def section_context_budget(results: dict[str, list[dict]], out: list[str]) -> None:
-    out.append("## The context-budget control\n")
+    out.append("## Iterative vs top-6\n")
     out.append(
-        "Iterative accumulates paragraphs across hops, so it can end up with more context than "
-        "a top-2 baseline. If the gain came from context volume rather than better queries, a "
-        "single-shot retriever with the same budget would match it. `top6` is that control.\n"
+        "Iterative collects paragraphs over several hops, so it can end up with more context "
+        "than the top-2 baseline. If the gain came only from more context, a single search "
+        "with the same budget would do just as well. `top6` checks that.\n"
     )
     if "iterative" in results and "top6" in results:
         it = results["iterative"]
@@ -209,15 +207,15 @@ def section_context_budget(results: dict[str, list[dict]], out: list[str]) -> No
             f"{t6_agg['joint_f1']:.3f} ({it_agg['joint_f1'] - t6_agg['joint_f1']:+.3f}).\n"
         )
         verdict = (
-            "Iterative scores higher at a smaller context budget, which attributes the gain to "
-            "query decomposition rather than context volume."
+            "Iterative scores higher with less context, so the gain comes from decomposition and "
+            "not from reading more text."
             if mean_paras < 6.0 and it_agg["f1"] > t6_agg["f1"]
-            else "See the numbers above - the control does not cleanly separate the two effects."
+            else "These numbers don't clearly separate decomposition from the amount of context."
         )
-        out.append(f"Verdict: {verdict}\n")
+        out.append(f"{verdict}\n")
 
     if "iterative" in results:
-        out.append("Hops used, and whether more hops score better:\n")
+        out.append("Scores by number of hops used:\n")
         by_hops: dict[int, list[dict]] = {}
         for r in results["iterative"]:
             by_hops.setdefault(r.get("n_hops", 0), []).append(r)
@@ -230,9 +228,8 @@ def section_context_budget(results: dict[str, list[dict]], out: list[str]) -> No
             out.append(f"| {hops} | {len(rs)} | {a['f1']:.3f} | {a['joint_f1']:.3f} | {recall:.1%} |")
         out.append("")
         out.append(
-            "This is selection rather than causation: questions answerable at hop 1 are the "
-            "easier ones, so lower scores at higher hop counts reflect question difficulty, not "
-            "harm caused by additional hops.\n"
+            "More hops don't cause lower scores. Questions answered at hop 1 are the easier ones, "
+            "and the ones that need more hops are harder.\n"
         )
 
         stop = Counter(r.get("stop_reason") for r in results["iterative"])
@@ -248,7 +245,7 @@ def section_context_budget(results: dict[str, list[dict]], out: list[str]) -> No
 def section_contamination(results: dict[str, list[dict]], out: list[str]) -> None:
     if "nocontext" not in results or "baseline" not in results:
         return
-    out.append("## Closed-book control and retrieval quality\n")
+    out.append("## No context vs retrieval\n")
 
     nc = {r["id"]: r for r in results["nocontext"]}
     base = results["baseline"]
@@ -256,9 +253,8 @@ def section_contamination(results: dict[str, list[dict]], out: list[str]) -> Non
     base_agg = aggregate(base)
 
     out.append(
-        f"The closed-book condition scores {nc_agg['f1']:.3f} answer F1 with no context. HotpotQA "
-        f"is a public 2018 dataset, so a large part of this is recall of memorized answers rather "
-        f"than reasoning.\n"
+        f"With no context, the model scores {nc_agg['f1']:.3f} answer F1. HotpotQA has been "
+        "public since 2018, so a large part of this is memorized answers, not reasoning.\n"
     )
 
     hit = [r for r in base if r["retrieval_recall"]["both_gold"]]
@@ -274,23 +270,25 @@ def section_contamination(results: dict[str, list[dict]], out: list[str]) -> Non
     out.append("")
     n_beat = sum(1 for r in base if nc[r["id"]]["metrics"]["f1"] > r["metrics"]["f1"])
     out.append(
-        f"Closed-book scores higher than the retrieval baseline on {n_beat}/{len(base)} questions "
-        f"({n_beat / len(base):.1%}). Successful retrieval is worth a large positive margin; "
-        f"failed retrieval supplies wrong context that overrides correct parametric answers.\n"
+        "The model does better without context than with the retrieval baseline on "
+        f"{n_beat}/{len(base)} questions ({n_beat / len(base):.1%}). Good retrieval helps a "
+        "lot. Failed retrieval hurts, because the wrong context overrides an answer the model "
+        "already knew.\n"
     )
     out.append(
-        "Answer EM/F1 are inflated equally across all conditions, so relative comparisons hold "
-        "but absolute values would not transfer to unseen data. Supporting-fact and joint metrics "
-        "are unaffected, since sentence numbering exists only in the prompt and cannot be "
-        "recalled from training. Joint F1 is therefore the more reliable metric here.\n"
+        "Answer EM and F1 are too high in every condition, so comparing the methods is fair, "
+        "but the absolute numbers wouldn't carry over to unseen data. Supporting-fact and "
+        "joint metrics are not affected, because the sentence numbers exist only in the "
+        "prompt and can't come from memory. That makes joint F1 the more reliable metric "
+        "here.\n"
     )
 
 
 def section_diagnostics(results: dict[str, list[dict]], out: list[str]) -> None:
     out.append("## Parse failures and citation validity\n")
     out.append(
-        "Reported separately from accuracy, since a parse failure and an accuracy drop are "
-        "indistinguishable once aggregated.\n"
+        "Reported separately, because once averaged in, a parse failure looks the same as a "
+        "drop in accuracy.\n"
     )
     out.append("| method | parse failures | rate | questions with invalid citations | mean invalid per question |")
     out.append("|---|---|---|---|---|")
@@ -310,15 +308,16 @@ def section_diagnostics(results: dict[str, list[dict]], out: list[str]) -> None:
 
 
 def section_error_candidates(results: dict[str, list[dict]], out: list[str], k: int = 15) -> list[dict]:
-    """Pull questions where iterative failed despite the gold paragraphs being available."""
+    """List questions where iterative got the answer wrong, with the ones where retrieval
+    worked first.
+    """
     if "iterative" not in results:
         return []
     out.append("## Error analysis candidates\n")
     out.append(
-        "In the distractor setting the gold paragraphs are always among the 10 candidates, so "
-        "every failure is one of retrieval, decomposition or synthesis rather than availability. "
-        "Listed below are questions where iterative scored zero answer F1, sorted so cases with "
-        "successful retrieval come first.\n"
+        "The gold paragraphs are always among the 10 candidates, so every failure comes from "
+        "retrieval, decomposition or answering. These are questions where iterative scored "
+        "zero on answer F1, with the ones where retrieval worked first.\n"
     )
     failures = [r for r in results["iterative"] if r["metrics"]["f1"] == 0.0]
     failures.sort(key=lambda r: (-r["retrieval_recall"]["n_gold_found"], r["id"]))
@@ -327,8 +326,8 @@ def section_error_candidates(results: dict[str, list[dict]], out: list[str], k: 
     out.append(
         f"Total iterative failures (answer F1 = 0): {len(failures)}/{len(results['iterative'])}. "
         f"Of those, {sum(1 for r in failures if r['retrieval_recall']['both_gold'])} had both "
-        f"gold paragraphs successfully retrieved, making them synthesis rather than retrieval "
-        f"failures.\n"
+        f"gold paragraphs retrieved, so the mistake there was in the answer and not in "
+        f"retrieval.\n"
     )
     for i, r in enumerate(picked, 1):
         out.append(f"{i}. `{r['id']}` ({r['type']}, {r['retrieval_recall']['n_gold_found']}/2 gold retrieved, stop: `{r['stop_reason']}`)")

@@ -1,12 +1,10 @@
-"""Gemini structured-output schemas.
+"""Schemas for Gemini's structured output.
 
-Each request returns an array with one element per question, tagged with its
-question_id, so a batched response can be split back to the questions that
-produced it.
+Each response is an array with one element per question, tagged with its question_id, so
+a batch can be split up again.
 
-Supporting sentences are objects rather than [title, sent_id] pairs because
-OpenAPI-style schemas cannot express fixed-length heterogeneous tuples. The
-coercion layer in llm.py accepts both shapes.
+Supporting sentences are objects and not [title, sent_id] pairs, because these schemas
+can't describe a pair with two different types. The code in llm.py accepts both.
 """
 
 from __future__ import annotations

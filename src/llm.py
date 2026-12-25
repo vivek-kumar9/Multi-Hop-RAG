@@ -1,14 +1,14 @@
-"""Cached, rate-limited Gemini wrapper.
+"""Gemini client with caching, rate limits and batching.
 
-Built for a 15 RPM / 250K TPM / 500 RPD free tier:
+Written for a free tier of 15 requests a minute, 250K tokens a minute and 500 requests a
+day:
 
-1. Batching. RPD counts requests, not questions, so several questions share one
-   request and the response is an array tagged with question IDs.
-2. Per-question caching. The cache key covers a single question's prompt block,
-   not the batch it travelled in, so re-running with a different batch size
-   still hits cache and an interrupted run resumes where it stopped.
-3. Quota handling. Per-minute 429s are retried after a wait. Per-day 429s stop
-   the run, since that quota will not clear for hours.
+1. Batching. The daily limit counts requests, so several questions share one and the
+   response is an array tagged with question IDs.
+2. Caching per question. The cache key covers one question's own prompt, not its batch,
+   so a different batch size still hits the cache and a stopped run can continue.
+3. Quotas. A per-minute 429 is retried after a wait. A per-day 429 stops the run, since
+   that limit takes hours to reset.
 """
 
 from __future__ import annotations
@@ -39,8 +39,8 @@ TPM_LIMIT = 250_000
 RPD_LIMIT = 500
 RPD_WARN_AT = 400
 
-# 250K TPM / 15 RPM leaves ~16.6K tokens per request. Stay under it with headroom
-# so a large batch can never trip the token limit instead of the request limit.
+# 250K tokens / 15 requests leaves ~16.6K tokens per request. Staying below that means a
+# large batch can't hit the token limit.
 MAX_REQUEST_TOKENS = 14_000
 
 # Google's free-tier daily quota resets at midnight Pacific.
@@ -55,11 +55,11 @@ _client_lock = threading.Lock()
 
 
 class RpdExceeded(RuntimeError):
-    """Daily request quota is gone. Stop cleanly; it will not clear today."""
+    """The daily request quota is used up, so the run stops."""
 
 
 class BatchParseError(RuntimeError):
-    """A batch response could not be parsed into an array at all."""
+    """The batch response wasn't a readable array."""
 
 
 # --------------------------------------------------------------------- config
@@ -97,7 +97,7 @@ def get_client():
 
 
 def estimate_tokens(text: str) -> int:
-    """Cheap character-based token estimate, used only for batch sizing."""
+    """Rough token count from the number of characters, used only to size batches."""
     return len(text) // 4 + 1
 
 
@@ -105,7 +105,7 @@ def estimate_tokens(text: str) -> int:
 
 
 class RateLimiter:
-    """Sliding-window limiter: at most `limit` acquisitions per `window` seconds."""
+    """At most `limit` requests in any `window` seconds."""
 
     def __init__(self, limit: int = RPM_LIMIT, window: float = 60.0):
         self.limit = limit
@@ -129,7 +129,7 @@ class RateLimiter:
 
 
 class DailyQuota:
-    """Persisted count of requests made today, in Google's quota timezone."""
+    """Requests made today, saved to disk and counted in Google's quota time zone."""
 
     def __init__(self, path: str = USAGE_PATH, limit: int = RPD_LIMIT, warn_at: int = RPD_WARN_AT):
         self.path = path
@@ -255,10 +255,10 @@ def _cache_key(
     schema_key: str,
     attempt: int = 0,
 ) -> str:
-    """Key one question's result.
+    """Cache key for one question.
 
-    Excludes the other questions in the batch so a cached result stays valid
-    when the same question is sent in a different grouping.
+    The other questions in the batch are left out, so the result is still valid when the
+    question is sent in a different batch.
     """
     payload = json.dumps(
         {
@@ -336,7 +336,7 @@ def _suggested_delay(exc: Exception, attempt: int) -> float:
 
 
 def _generate(system: str, user: str, schema: dict, max_retries: int = 6) -> dict[str, Any]:
-    """One rate-limited, quota-aware API request."""
+    """One API request, within the rate limits and quota."""
     from google.genai import types
 
     client = get_client()
@@ -396,7 +396,7 @@ def _generate(system: str, user: str, schema: dict, max_retries: int = 6) -> dic
 
 
 def _parse_array(text: str) -> list[dict[str, Any]] | None:
-    """Parse a JSON array of per-question objects, defensively."""
+    """Parse the JSON array of per-question objects, allowing for small mistakes."""
     if not text:
         return None
     cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text.strip(), flags=re.MULTILINE).strip()
@@ -423,11 +423,10 @@ def plan_batches(
     max_batch: int,
     max_tokens: int = MAX_REQUEST_TOKENS,
 ) -> list[list[tuple[str, str]]]:
-    """Group (question_id, block) pairs into token-aware batches.
+    """Group (question_id, block) pairs into batches within the token limit.
 
-    Greedy over the input order, so grouping is a stable function of the prefix:
-    the first 20 questions form the same batches at n=20 and at n=200, which
-    keeps earlier work reusable from cache.
+    Items are taken in order, so the first 20 questions form the same batches at n=20
+    and n=200, and results from the small run are reused.
     """
     overhead = estimate_tokens(system) + 200
     batches: list[list[tuple[str, str]]] = []
@@ -473,13 +472,13 @@ def call_batch_json(
     max_missing_rounds: int = 3,
     on_progress: Callable[[int, int], None] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Run a batched structured-output call over many questions.
+    """Send many questions in batches and return structured output.
 
     Returns {question_id: {"data", "parse_ok", "parse_error", "cached"}}.
 
-    The cache is consulted per question first, so only misses cost requests.
-    Every requested ID is checked against the response; missing ones are retried
-    in smaller batches, down to singletons, rather than dropped.
+    The cache is checked first, so only missing questions cost requests. Every ID is
+    checked in the response, and missing ones are retried in smaller batches, down to
+    one at a time.
     """
     schema_key = schemas.schema_name(schema)
     results: dict[str, dict[str, Any]] = {}
@@ -517,7 +516,7 @@ def call_batch_json(
                 response = _generate(system, user, schema)
                 elements = _parse_array(response["text"])
                 if elements is None:
-                    # Structured output should make this near-impossible; retry once.
+                    # Rare with structured output. Retry once.
                     USAGE.add(repair_attempts=1)
                     retry = _generate(
                         system,
@@ -530,7 +529,7 @@ def call_batch_json(
                     if elements is not None:
                         USAGE.add(repair_successes=1)
             except RpdExceeded:
-                # Persist whatever this round already produced, then stop.
+                # Save what this round produced, then stop.
                 raise
 
             by_id: dict[str, dict[str, Any]] = {}
@@ -556,12 +555,11 @@ def call_batch_json(
             USAGE.add(missing_id_retries=len(still_missing))
         pending = still_missing
         round_index += 1
-        # Shrink toward singletons so a question that keeps getting dropped in a
-        # crowd eventually gets a request to itself.
+        # Smaller batches each round, so a question that keeps getting skipped ends up
+        # alone in a request.
         current_batch_size = max(1, current_batch_size // 2)
 
-    # Anything still missing after the retry rounds is a genuine failure. Record it
-    # as such rather than scoring it as a wrong answer.
+    # Still missing after the retries: record it as a failure, not as a wrong answer.
     for qid, block in pending:
         USAGE.add(parse_failures=1)
         results[qid] = {
@@ -588,10 +586,10 @@ def coerce_answer(value: Any) -> str:
 
 
 def coerce_supporting_sentences(value: Any) -> list[tuple[str, int]]:
-    """Normalize supporting sentences into (title, sent_id) tuples.
+    """Convert supporting sentences to (title, sent_id) tuples.
 
-    Accepts the schema's object form, the pair form, and a few variants models
-    emit. Unusable entries are dropped rather than raising.
+    Accepts the schema's object form, pairs, and a few variants that models return.
+    Entries that can't be used are dropped.
     """
     if not isinstance(value, list):
         return []

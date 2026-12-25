@@ -1,9 +1,9 @@
-"""HotpotQA loading, normalization and validation.
+"""Loads HotpotQA, puts it in a flat format and checks it.
 
-The HuggingFace schema is dict-of-lists. It is normalized once into a flat
-format used everywhere downstream. Supporting facts are validated against the
-paragraph text: an unresolvable (title, sent_id) means the indexing convention
-is wrong and every supporting-fact score would be invalid.
+The HuggingFace schema is a dict of lists, which is converted once here. Every
+supporting fact is checked against the paragraph text. If a (title, sent_id) doesn't
+point to a real sentence, the indexing is wrong and every supporting-fact score would be
+wrong too.
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ _CACHE_PATH = os.path.join(
 
 
 class DatasetValidationError(AssertionError):
-    """Raised when the normalized dataset violates a structural invariant."""
+    """The dataset doesn't have the structure the code expects."""
 
 
 def normalize_example(raw: dict[str, Any]) -> dict[str, Any]:
-    """Convert one raw HF example into the flat working format."""
+    """Convert one raw HF example to the flat format."""
     titles = raw["context"]["title"]
     sentence_lists = raw["context"]["sentences"]
 
@@ -55,7 +55,7 @@ def normalize_example(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def gold_titles(example: dict[str, Any]) -> list[str]:
-    """Titles of the paragraphs that contain supporting facts, in stable order."""
+    """Titles of the paragraphs with supporting facts, always in the same order."""
     seen: list[str] = []
     for title, _ in example["supporting_facts"]:
         if title not in seen:
@@ -71,7 +71,7 @@ def gold_paragraphs(example: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def validate(examples: list[dict[str, Any]], strict: bool = True) -> dict[str, Any]:
-    """Check structural invariants. Returns a report; raises in strict mode."""
+    """Check the structure. Returns a report, and raises in strict mode."""
     report: dict[str, Any] = {
         "n": len(examples),
         "paragraph_counts": Counter(),
@@ -88,9 +88,9 @@ def validate(examples: list[dict[str, Any]], strict: bool = True) -> dict[str, A
         if n_para > 10:
             report["over_ten_paragraphs"].append((ex["id"], n_para))
         elif n_para != 10:
-            # Genuine HotpotQA dev artifact: a handful of examples ship with an
-            # incomplete distractor set. Not an indexing bug, so not fatal - but
-            # retrieval is trivially easy on these, so they are reported.
+            # A few HotpotQA dev examples really do come with fewer distractors. That
+            # isn't an indexing bug, so it isn't an error, but retrieval is easy on
+            # them, so they are reported.
             report["short_context"].append((ex["id"], n_para))
 
         titles = [p["title"] for p in ex["paragraphs"]]
@@ -135,7 +135,7 @@ def validate(examples: list[dict[str, Any]], strict: bool = True) -> dict[str, A
 
 
 def describe(examples: list[dict[str, Any]]) -> str:
-    """Human-readable distribution of type and level."""
+    """Counts by type and level, as text."""
     type_counts = Counter(ex["type"] for ex in examples)
     level_counts = Counter(ex["level"] for ex in examples)
     cross = Counter((ex["type"], ex["level"]) for ex in examples)
@@ -155,10 +155,10 @@ def describe(examples: list[dict[str, Any]]) -> str:
 
 
 def load_examples(n: int = 300, use_cache: bool = True) -> list[dict[str, Any]]:
-    """Load the first `n` validation examples, normalized and validated.
+    """Load the first `n` validation examples.
 
-    Fixed slice, no shuffling, so every run is comparable. Cached on disk so the
-    HF download is paid once.
+    The order is fixed and never shuffled, so runs can be compared. Saved to disk after
+    the first download.
     """
     if use_cache and os.path.exists(_CACHE_PATH):
         with open(_CACHE_PATH) as fh:
@@ -170,7 +170,7 @@ def load_examples(n: int = 300, use_cache: bool = True) -> list[dict[str, Any]]:
             validate(examples, strict=True)
             return examples
 
-    from datasets import load_dataset  # imported lazily: heavy, and only needed on a miss
+    from datasets import load_dataset  # imported here because it is slow and only needed on the first download
 
     fetch_n = max(n, 300)
     ds = load_dataset(DATASET_NAME, DATASET_CONFIG, split=f"{DATASET_SPLIT}[:{fetch_n}]")
@@ -206,7 +206,7 @@ if __name__ == "__main__":
         print()
         print(f"  NOTE: {len(report['short_context'])} examples ship with an incomplete distractor")
         print("        set (a real HotpotQA dev artifact, not an indexing bug). They are kept so")
-        print("        the sample stays 'first 300, fixed', but retrieval is trivially easy on")
+        print("        the sample is always the first n examples, but retrieval is easy on")
         print("        them and they are flagged in the results as `short_context`:")
         for ex_id, n_para in report["short_context"]:
             ex = next(e for e in examples if e["id"] == ex_id)

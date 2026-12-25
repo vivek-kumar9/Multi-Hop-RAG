@@ -1,15 +1,11 @@
 """Significance tests for the method comparisons. No API access needed.
 
-Three tests:
-
-1. Sign test (exact two-sided binomial, p=0.5) over discordant pairs. Assumes
-   nothing about the shape of the per-question score distribution.
-2. Paired bootstrap CIs on the mean delta, 10,000 resamples. Resampling is
-   paired: a question is drawn with both of its scores, so the interval reflects
-   the paired design.
-3. Difference-in-differences. The claim under test is not "iterative helps" but
-   "iterative helps bridge questions more than comparison questions", which two
-   separately significant deltas do not establish on their own.
+1. Sign test (exact two-sided binomial, p=0.5) on the questions where two methods
+   differ. It assumes nothing about how the scores are distributed.
+2. Paired bootstrap CIs on the mean difference, 10,000 resamples. Each question is drawn
+   with both of its scores.
+3. Difference-in-differences. The question is whether iterative helps bridge questions
+   more than comparison questions, and two separate significant gains don't answer that.
 
     python significance.py --n 200
 """
@@ -39,9 +35,8 @@ YES_NO = {"yes", "no"}
 def exact_binomial_two_sided(k: int, n: int) -> float:
     """Exact two-sided binomial p-value against p=0.5.
 
-    Doubles the smaller tail, capped at 1. Uses math.comb for an exact result
-    rather than a normal approximation, which matters when the discordant count
-    is small, as in the comparison subset.
+    Doubles the smaller tail, capped at 1. Uses math.comb and not a normal
+    approximation, because the counts can be very small, as in the comparison questions.
     """
     if n == 0:
         return 1.0
@@ -105,10 +100,8 @@ def bootstrap_did(
 ) -> dict[str, Any]:
     """Difference-in-differences: (delta on subset A) - (delta on subset B).
 
-    Resampling is stratified: subset A is resampled to its own size and subset B
-    to its own size. Question type is a fixed property of each question rather
-    than a sampled one, so the modelled uncertainty is which bridge questions and
-    which comparison questions were drawn, not the mix between them.
+    Each subset is resampled to its own size. A question's type is fixed, so what varies
+    is which bridge and which comparison questions were drawn, not the mix of the two.
     """
     na, nb = len(base_a), len(base_b)
     observed = float((treat_a.mean() - base_a.mean()) - (treat_b.mean() - base_b.mean()))
@@ -166,7 +159,7 @@ def contrast_section(
     rng: np.random.Generator, n_boot: int,
     metrics: Sequence[str], out: list[str],
 ) -> dict[str, Any]:
-    """Sign tests + paired bootstrap CIs + DiD for an arbitrary paired contrast."""
+    """Sign tests, paired bootstrap CIs and DiD for any two methods."""
     collected: dict[str, Any] = {"sign_test": {}, "bootstrap": {}, "did": {}}
 
     out.append(f"Sign test ({left_name} vs {right_name}):\n")
@@ -174,7 +167,7 @@ def contrast_section(
     out.append("|---|---|---|---|---|---|")
     for metric in metrics:
         if metric == "unique_paragraphs":
-            continue  # a resource measure, not a win/loss outcome
+            continue  # paragraph count isn't a win or a loss
         for label, ids in (("all", all_ids), ("bridge", bridge_ids), ("comparison", comp_ids)):
             res = sign_test(vector(right, ids, metric), vector(left, ids, metric))
             collected["sign_test"][f"{metric}|{label}"] = res
@@ -197,7 +190,7 @@ def contrast_section(
             )
     out.append("")
 
-    out.append(f"Difference-in-differences: does the {left_name} advantage concentrate on bridge?\n")
+    out.append(f"Difference-in-differences: is the {left_name} advantage larger on bridge questions?\n")
     out.append("| metric | bridge delta | comparison delta | DiD [95% CI] | bootstrap p |")
     out.append("|---|---|---|---|---|")
     for metric in metrics:
@@ -245,15 +238,14 @@ def main() -> int:
     out.append(
         f"Paired tests over the same {args.n} questions. Bootstrap: {args.boot:,} resamples, "
         f"95% percentile intervals, seed {SEED}. Sign test: exact two-sided binomial against "
-        f"p=0.5 over discordant pairs.\n"
+        "p=0.5, using only the questions where the two methods differ.\n"
     )
 
     # ------------------------------------------------------------- sign tests
     out.append("## 1. Sign test\n")
     out.append(
-        "Counts questions where iterative beat, lost to, or tied the baseline, and tests whether "
-        "the win/loss split differs from a fair coin. Ties carry no directional information and "
-        "are excluded, as in the standard sign test.\n"
+        "How often iterative beat, lost to or tied with the baseline, and whether that split "
+        "could just be a coin toss. Ties are left out, as is standard for a sign test.\n"
     )
     out.append("| metric | subset | n | improved | regressed | tied | p-value |")
     out.append("|---|---|---|---|---|---|---|")
@@ -289,9 +281,8 @@ def main() -> int:
     # ---------------------------------------------------- difference-in-diffs
     out.append("## 3. Difference-in-differences: is the bridge gain bigger than the comparison gain?\n")
     out.append(
-        "Two separately significant deltas do not establish that one is larger than the other, "
-        "so the gap itself is bootstrapped directly. Resampling is stratified within question "
-        "type.\n"
+        "Two significant gains don't prove that one is bigger than the other, so the gap "
+        "itself is bootstrapped. Resampling is done separately within each question type.\n"
     )
     out.append("| metric | bridge delta | comparison delta | difference-in-differences [95% CI] | bootstrap p |")
     out.append("|---|---|---|---|---|")
@@ -311,9 +302,9 @@ def main() -> int:
     # ------------------------------------------- iterative vs the top-6 control
     out.append("## 4. Iterative vs the top-6 control\n")
     out.append(
-        "The control for context volume, tested to the same standard as the main contrast. "
-        "`unique paragraphs used` is included so the context-budget gap is a measured quantity "
-        "with an interval rather than two rounded means.\n"
+        "Top-6 gets about as much context as iterative can collect, so this gets the same "
+        "tests as the main comparison. `unique paragraphs used` shows how much less context "
+        "iterative reads.\n"
     )
     top6 = data["top6"]
     top6_stats = contrast_section(
@@ -327,18 +318,18 @@ def main() -> int:
     budget = top6_stats["bootstrap"]["unique_paragraphs|all"]
     quality = top6_stats["bootstrap"]["f1|all"]
     out.append(
-        f"Reading: iterative uses {budget['observed']:+.2f} paragraphs per question relative to "
-        f"top-6 ([{budget['ci_low']:+.2f}, {budget['ci_high']:+.2f}]), while scoring "
-        f"{quality['observed']:+.3f} answer F1 ([{quality['ci_low']:+.3f}, {quality['ci_high']:+.3f}]). "
-        f"A smaller budget together with a higher score separates the effect of decomposition "
-        f"from the effect of context volume.\n"
+        f"Iterative uses {budget['observed']:+.2f} paragraphs per question relative to top-6 "
+        f"([{budget['ci_low']:+.2f}, {budget['ci_high']:+.2f}]) and scores "
+        f"{quality['observed']:+.3f} on answer F1 ([{quality['ci_low']:+.3f}, "
+        f"{quality['ci_high']:+.3f}]). It does better with less context, so the gain isn't "
+        "just from reading more.\n"
     )
 
     # --------------------------------------------- concentration ratio + yes/no
-    out.append("## 5. Concentration ratio, and the yes/no probe\n")
+    out.append("## 5. Bridge/comparison ratio and the yes/no check\n")
     out.append(
-        "The headline framing says the gain concentrates on bridge questions. How concentrated "
-        "depends on which metric you read it on:\n"
+        "Bridge questions gain more than comparison questions. How much more depends on the "
+        "metric:\n"
     )
     out.append("| metric | bridge delta | comparison delta | ratio |")
     out.append("|---|---|---|---|")
@@ -356,13 +347,12 @@ def main() -> int:
     other_ids = [i for i in comp_ids if i not in set(yesno_ids)]
 
     out.append(
-        f"Hypothesis for the gap: the comparison arm is where memorization matters most. "
-        f"{len(yesno_ids)} of {len(comp_ids)} comparison questions have a yes/no gold answer, "
-        f"guessable at 50% with no context at all. If the model already knows those answers, "
-        f"better retrieval cannot improve the *answer* - but it can still improve the "
-        f"*citations*, so joint F1 should move even where answer F1 does not.\n"
+        f"First guess: memorization. {len(yesno_ids)} of {len(comp_ids)} comparison questions "
+        "have a yes/no answer, which anyone can guess right 50% of the time. If the model "
+        "already knows an answer, better retrieval can't improve the *answer*, but it can "
+        "still improve the *citations*, so joint F1 would rise even where answer F1 doesn't.\n"
     )
-    out.append("Test: split the comparison arm by whether the gold answer is yes/no.\n")
+    out.append("To test this, split the comparison questions by whether the gold answer is yes/no.\n")
     out.append(
         "| comparison subset | n | closed-book answer F1 | delta answer F1 | delta joint F1 | delta both-gold |"
     )
@@ -389,24 +379,24 @@ def main() -> int:
         ob, ot = vector(base, other_ids, "f1"), vector(treat, other_ids, "f1")
         did_yesno = bootstrap_did(ob, ot, yb, yt, rng, args.boot)
         out.append(
-            f"Difference-in-differences within the comparison arm (open-ended minus yes/no, "
-            f"answer F1): {fmt_ci(did_yesno)}, bootstrap p = {fmt_p(did_yesno['p_value'])}.\n"
+            "Difference-in-differences between the two halves (open-ended minus yes/no, answer "
+            f"F1): {fmt_ci(did_yesno)}, bootstrap p = {fmt_p(did_yesno['p_value'])}.\n"
         )
         did_results["comparison_yesno_vs_open_f1"] = did_yesno
         out.append(
-            "The yes/no split does not discriminate. Both halves of the comparison arm behave "
-            "the same way: a small answer-F1 gain and a roughly twice-as-large joint-F1 gain. "
-            "Open-ended comparison questions are nearly as recoverable closed-book "
-            f"({subset_stats['open-ended gold']['nocontext_f1']:.3f}) as yes/no ones "
-            f"({subset_stats['yes/no gold']['nocontext_f1']:.3f}), so guessability is not what "
-            "separates answer F1 from joint F1 here.\n"
+            "The guess was wrong. Both halves behave the same way: a small gain on answer F1 and "
+            "about twice as much on joint F1. Without context the model scores nearly as well on "
+            f"open-ended questions ({subset_stats['open-ended gold']['nocontext_f1']:.3f}) as on "
+            f"yes/no ones ({subset_stats['yes/no gold']['nocontext_f1']:.3f}), so being easy to "
+            "guess doesn't explain it.\n"
         )
 
     # ------------------------------------------------------------- headroom
-    out.append("## 6. Headroom: what actually explains the ratio gap\n")
+    out.append("## 6. Headroom explains the ratio\n")
     out.append(
-        "A delta is bounded by the room above it. Normalising each gain by the distance from "
-        "baseline to the gold-context ceiling shows the ratio gap is largely a headroom effect.\n"
+        "A score can only rise as far as the gold-context ceiling. Dividing each gain by the "
+        "distance from the baseline to that ceiling explains most of the difference between "
+        "the two ratios.\n"
     )
     out.append(
         "| metric | type | closed-book | baseline | iterative | gold ceiling | headroom | captured | % of headroom |"
@@ -433,26 +423,25 @@ def main() -> int:
     hb = headroom_stats["f1|bridge"]
     hc = headroom_stats["f1|comparison"]
     out.append(
-        f"On answer F1 the comparison arm starts at {hc['baseline'] / hc['gold']:.0%} of its own "
-        f"ceiling against {hb['baseline'] / hb['gold']:.0%} for bridge, leaving only "
-        f"{hc['headroom']:.3f} of room versus {hb['headroom']:.3f}. On joint F1 the comparison arm "
-        f"captures {headroom_stats['joint_f1|comparison']['pct_of_headroom']:.0%} of its headroom "
-        f"against {headroom_stats['joint_f1|bridge']['pct_of_headroom']:.0%} for bridge - it does "
-        f"proportionally *better*, which is exactly why the joint-F1 difference-in-differences is "
-        f"not distinguishable from zero.\n"
+        f"On answer F1, comparison questions start at {hc['baseline'] / hc['gold']:.0%} of "
+        f"their ceiling against {hb['baseline'] / hb['gold']:.0%} for bridge, which leaves "
+        f"{hc['headroom']:.3f} of room versus {hb['headroom']:.3f}. On joint F1, comparison "
+        f"captures {headroom_stats['joint_f1|comparison']['pct_of_headroom']:.0%} of its "
+        f"headroom and bridge {headroom_stats['joint_f1|bridge']['pct_of_headroom']:.0%}. In "
+        "proportion, comparison does slightly better, and that is why the joint-F1 "
+        "difference-in-differences can't be told apart from zero.\n"
     )
     out.append(
-        f"Why is comparison answer-F1 headroom so compressed? Because the answers are already "
-        f"available without retrieval: closed-book scores {hc['nocontext']:.3f} on comparison "
-        f"against a baseline of {hc['baseline']:.3f} - a difference of "
-        f"{hc['nocontext'] - hc['baseline']:+.3f}. Retrieval adds almost nothing to comparison "
-        f"*answers*. It adds a great deal to comparison *citations*, which cannot be produced from "
-        f"memory at all. That is the real mechanism behind the two ratios, and it is a property of "
-        f"the whole comparison arm rather than of its yes/no half.\n"
+        "There is so little room on comparison answers because the model already knows many "
+        f"of them. Without context it scores {hc['nocontext']:.3f} on comparison questions "
+        f"against {hc['baseline']:.3f} for the baseline, a difference of "
+        f"{hc['nocontext'] - hc['baseline']:+.3f}. Retrieval adds almost nothing to those "
+        "*answers*, but a lot to the *citations*, which can't come from memory. This is true "
+        "of all comparison questions, not only the yes/no ones.\n"
     )
 
     # ------------------------------------------------------------- conclusions
-    out.append("## Verdict\n")
+    out.append("## Summary\n")
     straddlers = [
         (mlabel, label)
         for (metric, label), res in boot_results.items()
@@ -460,7 +449,7 @@ def main() -> int:
         for mlabel in [{"f1": "answer F1", "joint_f1": "joint F1", "both_gold": "both-gold recall"}[metric]]
     ]
     if straddlers:
-        out.append("Deltas whose 95% CI straddles zero (not defensible as non-null):\n")
+        out.append("Gains whose 95% CI includes zero, so they can't be claimed as real:\n")
         for mlabel, label in straddlers:
             res = boot_results[
                 ({"answer F1": "f1", "joint F1": "joint_f1", "both-gold recall": "both_gold"}[mlabel], label)
@@ -472,10 +461,10 @@ def main() -> int:
 
     for metric, mlabel in (("f1", "answer F1"), ("joint_f1", "joint F1"), ("both_gold", "both-gold recall")):
         res = did_results[metric]
-        status = "IS" if res["excludes_zero"] else "is NOT"
+        status = "is" if res["excludes_zero"] else "is not"
         out.append(
             f"- Difference-in-differences on {mlabel}: {res['observed']:+.3f} "
-            f"[{res['ci_low']:+.3f}, {res['ci_high']:+.3f}] - the bridge/comparison gap {status} "
+            f"[{res['ci_low']:+.3f}, {res['ci_high']:+.3f}]. The bridge/comparison gap {status} "
             f"distinguishable from zero (p = {fmt_p(res['p_value'])})."
         )
     out.append("")
